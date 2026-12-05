@@ -48,4 +48,6 @@ Terminalde üç komut: eval yeşil → promptu boz → eval kırmızı ve rapord
 
 ## Notlar
 
+Malzeme: `docs/SSTACK-MAP.md` → `evals/*/prompt.md` + `graders/` yapısı ve `--ablation with-without` fikri hazır şablon olarak kullanılacak.
+
 `tdd` skill'ini burada aç: eval görevleri, aşama 4'te yazacağın ajanın testleri olur. `docs/LEARNING.md` aşama 3 satırındaki iki notu kod sonrası oku.

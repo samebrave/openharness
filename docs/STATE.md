@@ -4,18 +4,19 @@ Tek doğruluk kaynağı. Her oturum sonunda güncellenir; yeni oturum buradan ba
 
 ## Şu an
 
-- **Tarih:** (kurulum günü)
+- **Tarih:** 2026-12-06
 - **Aşama:** 1 — Raw loop (`stages/01-raw-loop.md`)
-- **Durum:** Aşama 1, gün 1. Provider kurulumu yapıldı mı? Hayır.
+- **Durum:** Aşama 1, gün 1. `loopkit` kodu tamam: `types/provider/tools/loop` yazıldı, `npm run typecheck` yeşil, araç katmanı 10 senaryoyla test edildi. Eksik: gerçek model çağrısı (API anahtarı).
 - **Bütçe:** 0 USD harcandı (program hedefi: toplam < 30 USD)
 - **Stack:** TypeScript (Node 20+, `tsx`), tek OpenAI-uyumlu adapter — gerekçe `docs/DECISIONS.md`
 
 ## Sonraki eylemler (sırayla)
 
-1. `docs/MODELS.md`e göre OpenRouter anahtarını `.env`e koy, `npm init` + adapter iskeletini kur, tek istek atıp yanıt al.
-2. `stages/01-raw-loop.md` görev 1–2: chat completion + streaming, token/kod sayacı.
-3. Journal'ı aç: `journal/0000-template.md` kopyası bugünün tarihiyle.
-4. Local modeli (Ollama) ayağa kaldır, aynı adapter'la ikinci provider'a geçişini doğrula.
+1. `cd loopkit && cp .env.example .env` — OpenRouter anahtarını + tool-calling destekli bir model adını doldur (adı katalogdan doğrula). Provider hazır değilse Ollama ile başla.
+2. `npm run dev -- "package.json'u oku ve bağımlılıkları listele"` — ilk gerçek model çağrısı. Beklenen: 1-2 tur, araç çağrısı, özet; sonda tur/maliyet satırı.
+3. Üç görevi sırayla çalıştır (TODO raporu, başlık tablosu, bozuk JSON) — `stages/01-raw-loop.md` görev 7.
+4. Streaming (görev 5) ve ayrı testler: bozuk araç argümanı, tur limiti, bütçe limiti. Testleri sen yazarsın.
+5. `journal/0000-template.md`'yi bugünün tarihiyle kopyala; ilk kaydı doldur.
 
 ## Açık sorular
 

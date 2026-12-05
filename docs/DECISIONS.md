@@ -11,3 +11,5 @@ Tarihli, tek satırlık kararlar. Değişen karar silinmez; yeni satır eklenir 
 | kurulum | 6 aşama, aşama başına çalışan artefakt + kabul kanıtı | Hızlı sonuç ve ölçülebilir ilerleme; kanıtsız aşama kapanmaz. |
 | kurulum | Repo = bağlam deposu (`docs/STATE.md`) | Yeni oturumda programı tekrar anlatmamak için; repo hafızası sohbet hafızasından dayanıklı. |
 | kurulum | Spine dosyaları el yazımı | Kas gelişimi doğrudan buna bağlı; ajan payı aşama ilerledikçe artar. |
+| kurulum | sstack (Sam'in kendi Claude Code harness'ı) şimdilik **kurulmuyor**, malzeme olarak kayıtlı | Vibe yabancı plugin'den yalnız skill+MCP alır; hooks/scripts/agents çalışmaz. Karar haritası `docs/SSTACK-MAP.md`. Aşama 3'te eval spec'i, aşama 5'te port hedefi. |
+| kurulum | `architect` + `principles` skill'leri kuruldu; kişisel kurallar `~/.vibe/AGENTS.md`'ye port edildi | İkisi gerçek boşluk kapatıyor (tasarım ritüeli, ilke referansı). `me` skill olarak değil always-on katmanda: Vibe'da kişisel kural her turda yüklü olmalı. Kaynak sstack `skills/me`; değişiklik önce orada. |

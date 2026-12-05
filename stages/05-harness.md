@@ -48,4 +48,6 @@ Tek komut: headless ajan görevi alır → 2 dosya değiştirir → format+tip+t
 
 ## Notlar
 
+Malzeme: `docs/SSTACK-MAP.md` → `guard.py` ve `stop-check.py` karar tabloları bu aşamanın port hedefi. Karar tablosu korunur, payload eşlemesi yeniden yazılır.
+
 `writing-for-agents` skill'ini skill/AGENTS.md yazarken aç. `grilling` skill'i ile bu harness tasarımını sıkıştır: "hangi kanal neden yetersiz" sorusunu kendine sordur.
