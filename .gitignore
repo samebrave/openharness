@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.venv/
+.env
+.env.*
+!.env.example
+*.log
+*.jsonl
+results/
+__pycache__/
+.DS_Store
