@@ -3,6 +3,10 @@
  *
  * Kararlar:
  *  - OpenAI uyumlu /chat/completions konuşur; OpenRouter, Ollama, Mistral aynı şemayı kabul eder.
+ *  - Akış (stream: true) SSE ile okunur: metin parça parça gelir, araç argümanları
+ *    `index` bazında birikimli toplanır. `onDelta` verilirse her metin parçası buraya düşer (görev 5).
+ *  - Akış `[DONE]`'e ulaşmadan koparsa birikmiş veri PARSE EDİLMEZ: yarım JSON'un
+ *    geçerli sanılması riski yerine açık hata fırlatılır (görev 5 kabul kriteri).
  *  - Araç argümanı wire'da JSON string'dir: olduğu gibi `argumentsJson` içine konur, parse edilmez (Q1).
  *  - finish_reason wire adıyla taşınır (Q3): eşleme sadece burada, tek yerde.
  *  - usage raporlanmıyorsa 0 yazılır; tahmin edilmez.
@@ -27,6 +31,18 @@ type WireChoice = {
 type WireResponse = {
   choices?: WireChoice[];
   usage?: { prompt_tokens?: number; completion_tokens?: number };
+  error?: { message?: string } | string;
+};
+
+type WireDelta = {
+  content?: string | null;
+  tool_calls?: { index?: number; id?: string; function?: { name?: string; arguments?: string } }[];
+  finish_reason?: string | null;
+};
+
+type WireChunk = {
+  choices?: { delta?: WireDelta; finish_reason?: string | null }[];
+  usage?: { prompt_tokens?: number; completion_tokens?: number } | null;
   error?: { message?: string } | string;
 };
 
@@ -79,12 +95,19 @@ function toStopReason(raw: string | undefined, hasToolCalls: boolean): StopReaso
   }
 }
 
-export async function chat(request: ChatRequest, config: Config): Promise<ChatResponse> {
+export async function chat(
+  request: ChatRequest,
+  config: Config,
+  onDelta?: (delta: string) => void,
+): Promise<ChatResponse> {
   const url = `${config.baseUrl.replace(/\/+$/, '')}/chat/completions`;
   const body: Record<string, unknown> = {
     model: config.model,
     messages: request.messages.map(toWireMessage),
     max_tokens: config.maxOutputTokens,
+    stream: true,
+    // Akışta usage normalde gelmez; isteyelim. Desteklemeyen provider sessizce yok sayar.
+    stream_options: { include_usage: true },
   };
   if (request.tools.length > 0) {
     body.tools = toWireTools(request.tools);
@@ -104,41 +127,97 @@ export async function chat(request: ChatRequest, config: Config): Promise<ChatRe
     throw new Error(`[${config.provider}] istek atılamadı (${Date.now() - started}ms): ${String(error)}`);
   });
 
-  const text = await response.text();
   if (!response.ok) {
+    const text = await response.text();
     throw new Error(`[${config.provider}] HTTP ${response.status}: ${text.slice(0, 400)}`);
   }
+  if (!response.body) {
+    throw new Error(`[${config.provider}] yanıt gövdesi yok`);
+  }
 
-  let parsed: WireResponse;
+  // ---- SSE okuma: satır satır `data:` olayları; metin ve araç argümanları birikir.
+  let text = '';
+  let sawDone = false;
+  let finishReason: string | undefined;
+  let usage: WireResponse['usage'] | undefined;
+  // Araç çağrıları index bazında birikir: id/name ilk parçada, arguments parça parça uzar.
+  const toolAcc = new Map<number, { id: string; name: string; arguments: string }>();
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let lineBuf = '';
   try {
-    parsed = JSON.parse(text) as WireResponse;
-  } catch {
-    throw new Error(`[${config.provider}] yanıt JSON değil: ${text.slice(0, 200)}`);
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      lineBuf += decoder.decode(value, { stream: true });
+      const lines = lineBuf.split('\n');
+      lineBuf = lines.pop() ?? ''; // son satır muhtemelen yarım; sonraki chunk'a taşınır
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (trimmed === '' || trimmed.startsWith(':')) continue;
+        if (!trimmed.startsWith('data:')) continue;
+        const payload = trimmed.slice(5).trim();
+        if (payload === '[DONE]') {
+          sawDone = true;
+          continue;
+        }
+        let chunk: WireChunk;
+        try {
+          chunk = JSON.parse(payload) as WireChunk;
+        } catch {
+          // Tek olay bozuksa da akış güvenli sayılmaz: kesinti kabulüne düşer (aşağıdaki catch).
+          throw new Error(`akış olayı JSON değil: ${payload.slice(0, 200)}`);
+        }
+        if (chunk.error) {
+          const message = typeof chunk.error === 'string' ? chunk.error : (chunk.error.message ?? 'bilinmeyen hata');
+          throw new Error(`[${config.provider}] provider hatası: ${message}`);
+        }
+        if (chunk.usage) usage = chunk.usage;
+        const choice = chunk.choices?.[0];
+        if (!choice) continue;
+        if (choice.delta?.content) {
+          text += choice.delta.content;
+          onDelta?.(choice.delta.content);
+        }
+        for (const call of choice.delta?.tool_calls ?? []) {
+          const index = call.index ?? 0;
+          const acc = toolAcc.get(index) ?? { id: '', name: '', arguments: '' };
+          if (call.id) acc.id = call.id;
+          // gpt-oss akışta muhakeme kanal işaretlerini (<|channel|>) araç adına sızdırabiliyor;
+          // işaret parçalara bölünerek gelebildiği için ham adı biriktirip sonda temizleriz.
+          if (call.function?.name) acc.name += call.function.name;
+          if (call.function?.arguments) acc.arguments += call.function.arguments;
+          toolAcc.set(index, acc);
+        }
+        if (choice.finish_reason) finishReason = choice.finish_reason;
+      }
+    }
+  } catch (error) {
+    // Kesinti: birikmiş veriyi parse etmeden açık hata ver.
+    throw new Error(`[${config.provider}] akış yarıda kesildi (${Date.now() - started}ms): ${String(error)}`);
   }
 
-  if (parsed.error) {
-    const message = typeof parsed.error === 'string' ? parsed.error : (parsed.error.message ?? 'bilinmeyen hata');
-    throw new Error(`[${config.provider}] provider hatası: ${message}`);
+  if (!sawDone) {
+    // Akış gövdesi [DONE] olmadan kapandı: veri yarım olabilir; yarım JSON'u asla parse etme.
+    throw new Error(`[${config.provider}] akış [DONE] olmadan kapandı (${Date.now() - started}ms) — yanıt yarım sayılır`);
   }
 
-  const choice = parsed.choices?.[0];
-  if (!choice) {
-    throw new Error(`[${config.provider}] yanıtta choices yok: ${text.slice(0, 200)}`);
-  }
-
-  const toolCalls: ToolCall[] = (choice.message?.tool_calls ?? []).map((call, index) => ({
-    id: call.id ?? `call_${index}`,
-    name: call.function?.name ?? '',
-    argumentsJson: call.function?.arguments ?? '{}',
-  }));
+  const toolCalls: ToolCall[] = [...toolAcc.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([index, acc]) => ({
+      id: acc.id || `call_${index}`,
+      name: acc.name.split('<|')[0] || `tool_${index}`,
+      argumentsJson: acc.arguments || '{}',
+    }));
 
   return {
-    text: choice.message?.content ?? '',
+    text,
     toolCalls,
     usage: {
-      inputTokens: parsed.usage?.prompt_tokens ?? 0,
-      outputTokens: parsed.usage?.completion_tokens ?? 0,
+      inputTokens: usage?.prompt_tokens ?? 0,
+      outputTokens: usage?.completion_tokens ?? 0,
     },
-    stopReason: toStopReason(choice.finish_reason, toolCalls.length > 0),
+    stopReason: toStopReason(finishReason, toolCalls.length > 0),
   };
 }

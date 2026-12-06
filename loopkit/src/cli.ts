@@ -25,13 +25,23 @@ async function main(): Promise<void> {
   console.error(`[${runId}] ${config.provider}/${config.model} · tur≤${config.maxTurns} · bütçe≤$${config.maxUsdPerRun}`);
 
   const { runTask } = await import('./loop.ts');
-  const result = await runTask(task, config, runId);
+  const result = await runTask(task, config, runId, undefined, (delta) => {
+    // Streaming: metin parçaları geldiği gibi stderr'a. Sonuç bloğunu bozmamak için oraya değil buraya.
+    process.stderr.write(delta);
+  });
 
   console.log('\n--- sonuç ---');
-  console.log(result.text);
+  // Model bazen araç çağrısından sonra metin dönmeden bitirir; boş satır "bir şey oldu" demek değil.
+  console.log(result.text.trim() === '' ? '(model metin dönmedi; tur izleri logta)' : result.text);
   console.error(
     `\n[${runId}] tur=${result.turns} maliyet=$${result.usd.toFixed(4)} durdu="${result.stoppedBecause}" log=logs/${runId}.jsonl`,
   );
 }
 
-await main();
+// Eksik env / geçersiz PROVIDER gibi kurulum hataları stack trace değil tek satır olmalı.
+try {
+  await main();
+} catch (error) {
+  console.error(`hata: ${error instanceof Error ? error.message : String(error)}`);
+  process.exitCode = 1;
+}

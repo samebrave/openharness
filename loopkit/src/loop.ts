@@ -20,6 +20,9 @@ Kurallar:
 - Önce durumu gör: gerekli dosyaları oku, klasörü listele.
 - Araç hataları bir bilgidir; tekrar denemeden önce hatayı oku ve yaklaşımını değiştir.
 - Geri dönülemez işlem yapma; yazma yalnız çalışma dizini içinde.
+- Dosyaya yazman gereken görevlerde write_file aracını adıyla kullan; izin sorma, doğrudan yap.
+- Komut çalıştıracaksan yalnız izinli olanları dene: git status, git diff, git log, ls, rg, grep, npm test, npx tsc.
+- Aradığına dair eşleşme bulduğun an raporu yaz; aynı sonucu tekrar tekrar doğrulama.
 - Görev bittiğinde araç çağırmayı bırak ve sonucu kısa, somut biçimde yaz.
 - Türkçe ve madde madde yaz; yaptığın işi abartma.`;
 
@@ -28,7 +31,11 @@ Kurallar:
  * döngü mantığını ağ olmadan sınamanın yolu budur (bağımlılık enjeksiyonu).
  */
 export type LoopDeps = {
-  chat: (request: { messages: Message[]; tools: ReturnType<typeof toolDefinitions> }, config: Config) => Promise<ChatResponse>;
+  chat: (
+    request: { messages: Message[]; tools: ReturnType<typeof toolDefinitions> },
+    config: Config,
+    onDelta?: (delta: string) => void,
+  ) => Promise<ChatResponse>;
   dispatch: (call: { id: string; name: string; argumentsJson: string }) => Promise<{ ok: true; content: string } | { ok: false; error: string }>;
   appendTurn: (runId: string, record: TurnRecord) => Promise<void>;
 };
@@ -40,6 +47,7 @@ export async function runTask(
   config: Config,
   runId: string,
   deps: LoopDeps = realDeps,
+  onDelta?: (delta: string) => void,
 ): Promise<TaskResult> {
   const messages: Message[] = [
     { role: 'system', content: SYSTEM_PROMPT },
@@ -64,7 +72,7 @@ export async function runTask(
 
     let response: ChatResponse;
     try {
-      response = await deps.chat({ messages, tools }, config);
+      response = await deps.chat({ messages, tools }, config, onDelta);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       await deps.appendTurn(runId, {

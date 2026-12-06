@@ -119,11 +119,17 @@ describe('dispatch — bilinmeyen ve var olmayan', () => {
   });
 
   it('PATHte olmayan izinli komut ENOENT mesajı verir', async () => {
-    // rg izin listesinde ama bu makinede kurulu değil: ENOENT dalı.
-    const result = await dispatch(call('run_command', { command: ['rg', 'x'] }));
+    // PATH boşaltılır: hangi komutun kurulu olduğuna bağlı kalmadan ENOENT dalı.
+    const realPath = process.env.PATH;
+    process.env.PATH = '';
+    try {
+      const result = await dispatch(call('run_command', { command: ['rg', 'x'] }));
 
-    assert.equal(result.ok, false);
-    assert.match(result.ok ? '' : result.error, /komut bulunamadı|komut başarısız/);
+      assert.equal(result.ok, false);
+      assert.match(result.ok ? '' : result.error, /komut bulunamadı|komut başarısız/);
+    } finally {
+      process.env.PATH = realPath;
+    }
   });
 });
 
