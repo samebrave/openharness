@@ -5,9 +5,9 @@ Tek doğruluk kaynağı. Her oturum sonunda güncellenir; yeni oturum buradan ba
 ## Şu an
 
 - **Tarih:** 2026-12-06
-- **Aşama:** 1 — Raw loop (`stages/01-raw-loop.md`) — **kod tarafı ve kabul kriterleri tamam**; kapanış kararı kullanıcıda (spine incelemesi + görev 7 model seçimi)
-- **Durum:** Beş kabul kriterinin beşi de kanıtlı (tablo aşağıda). Ollama ayağı da doğrulandı: `qwen3:4b` lokal koşu 2 turda çözüyor ama muhakemeyi content'e yazdığı için 8192 çıktı tavanı istiyor; `think:false` bayrağı etkisiz. Dört modelin karnesi: hiçbiri üç görevi birden tek başına yapamıyor (karne `journal/2026-12-06.md`). `tsc` yeşil, **30/30** test yeşil.
-- **Bütçe:** ~0.030 USD harcandı (program hedefi: toplam < 30 USD; anahtar kotası kalan ~1.46)
+- **Aşama:** 2 — Context engineering (`stages/02-context.md`, proje `vault-qa`) — **ajan tarafında 7/7 görev tamam**; kapanış için: final incelemesi (kullanıcı), opsiyonel 20 soruluk formal set + embedding deneyi
+- **Durum:** Karşılaştırma tablosu README'de (görev 7 ✓): naif vs retrieval — girdi token %93 düşüş, gecikme %54 hızlı, maliyet ~5× ucuz, etiketli cevap 4/10 → 9/10, citation %100, uydurma kaynak 0. Test toplamı: vault-qa 16 + loopkit 30, yeşil. Aşama 2 kabul kriterlerinden ağsız ölçülebilenler tamam; 20 soruluk set kaynaksız oranı kriteri (%10 altı) formal set gerektiriyor.
+- **Bütçe:** ~0.040 USD harcandı (program hedefi: toplam < 30 USD; anahtar kotası kalan ~1.41)
 - **Stack:** TypeScript (Node 20+, `tsx`), tek OpenAI-uyumlu adapter — gerekçe `docs/DECISIONS.md`
 
 ## Kanıt durumu
@@ -28,9 +28,11 @@ Tek doğruluk kaynağı. Her oturum sonunda güncellenir; yeni oturum buradan ba
 
 ## Sıradaki eylemler (sırayla)
 
-1. **Spine incelemesi — FİNALDE (kullanıcı erteledi)**: `src/provider.ts` (SSE okuma, toolAcc birikimi, kesinti yolu) + `src/loop.ts` (prompt satırları, onDelta) satır satır okunacak; kritik 10-20 satır silinip kendi kelimeleriyle yeniden yazılacak (WORKFLOW 5. adım). Journal dördüncü tur "Kullanıcıya not" bölümü. **Bu eylem tamamlanmadan aşama 1 kapanmış sayılmaz.**
-2. **Aşama 2 başlangıcı** (`stages/02-context.md`, proje `vault-qa`, kapsam: yalnız `from anthropic` ~167 not): spine dosyalar `retrieval.ts`, `context.ts`, `answer.ts`; ilk görev naif taban — tüm notları tek bağlama koy, 10 soru sor, kaynaksız cevap oranı ve toplam token'ı yaz.
-3. Görev 7'nin (b) çıktı sözleşmesi: "tabloya çevir" nereye yazılır — eval setine girmeden tanımlanacak (journal altıncı turdaki README düzenlemesi vakası).
+1. **FİNAL incelemesi (kullanıcı)** — ajan tarafı bitişi:
+   - Spine dosyaları satır satır oku + kritik satırları kendi kelimelerinle yeniden yaz (WORKFLOW 5. adım): `loopkit/src/provider.ts`, `loopkit/src/loop.ts`, `vault-qa/src/retrieval.ts`, `vault-qa/src/answer.ts`, `vault-qa/src/context.ts`. Brief başına aşama 1 bu olmadan kapanmaz.
+   - Aşama 1 + 2 kabul kriterlerini README/journal üzerinden tek tek onayla.
+2. **Opsiyonel (kullanıcı kararı)**: 20 soruluk formal set (kaynaksız oranı %10 altı kriteri), embedding deneyi (gerekçe ölçümlü: diller arası uyuşmazlık, recall %52), uzun sohbet gerçek koşumu (~$0.003), 30 s demo kaydı (aşama brieflerindeki demo tanımı).
+3. Karar verildikçe aşama 3'e geçiş: `stages/03-evals.md` — eval harness; bugünün karnesi (gpt-oss yerleşememe, gemini izin-sorma, nano length) eval setinin ilk vakaları. **Aşama 3'ten iki zorunluluk çıktı:** (1) eval seti çoklu modelle koşulacak (vakalar model-bağımsız/modele-özel ayrıştırıldı), (2) her prompt değişikliği tüm modellerde regresyon testine girecek — flint'ta prompt gerilemesi canlı yaşandı.
 
 ## Açık sorular
 
@@ -38,4 +40,4 @@ Tek doğruluk kaynağı. Her oturum sonunda güncellenir; yeni oturum buradan ba
 
 ## Son oturumun sonucu
 
-Aşama 1'in beş kabul kriteri de kanıtlandı (Ollama ayağı dahil: qwen3:4b lokal koşu, muhakeme-content dersi); ajan tarafında aşama 1 teknik olarak kapandı — kapanış kararı (spine incelemesi + görev 7 model seçimi) kullanıcıda.
+Aşama 2'nin ajan tarafındaki 7 görevi tamamlandı: karşılaştırma tablosu README'de (girdi %93 düşüş, maliyet 5× ucuz, citation %100, uydurma 0); final incelemesi (5 spine dosya) ve opsiyonel formal set/embedding deneyi kullanıcıda.

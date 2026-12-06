@@ -73,3 +73,9 @@ Bakmadan anlatabiliyor musun? Anlatamadığın varsa ilgili aşamaya dön.
 ## Haftalık 15 dakika
 
 Cumartesi: listeden rastgele 5 kavram seç, sesli anlat, kaydet, dinle. Anlatamadığın kavramı `docs/STATE.md` "açık sorular"a taşı — böylece bir sonraki aşamada karşına çıkar.
+
+## Vault notları eşlemesi
+
+| Aşama | Vault notu | Yer |
+|---|---|---|
+| 1 — Raw loop | "Aşama 1 — Raw Loop: Öğrenmem Gereken Her Şey" (10 bölüm + teach-back listesi) | Obsidian `notes/1/` (iCloud) |

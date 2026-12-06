@@ -1,0 +1,7 @@
+[
+  { "q": "Bu notlarda Bitcoin fiyat tahmini var mı?", "type": "cevapsiz", "expect": "yetersiz" },
+  { "q": "Claude'un kurumsal gelir tablosu nedir?", "type": "cevapsiz", "expect": "yetersiz" },
+  { "q": "Claude Code'un fiyatı nedir?", "type": "cevapsiz", "expect": "yetersiz" },
+  { "q": "MCP'de tool, resource ve prompt kavramlarının farkı nedir?", "type": "coklu", "expect": "coklu-citation" },
+  { "q": "Subagent'ı notlar nasıl tanımlıyor — farklı notların tanımları arasında fark var mı?", "type": "celisen", "expect": "karsilastirmali" }
+]

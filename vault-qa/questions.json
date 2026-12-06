@@ -1,0 +1,22 @@
+[
+  { "q": "Claude Code'da bir skill nedir ve hook'tan farkı nedir?", "course": "introduction to agent skills" },
+  { "q": "MCP sunucusu istemciye hangi yetenek türlerini sunar?", "course": "introduction to model context protocol" },
+  { "q": "Subagent nedir ve ana ajandan ne zaman ayrı çalıştırılır?", "course": "introduction to subagents" },
+  { "q": "Claude Code'da plan modunun amacı nedir, ne zaman kullanılır?", "course": "claude code 101" },
+  { "q": "AI native SDLC'de kod yazılmadan önce planlama nasıl yapılır?", "course": "ai native sdlc playbook" },
+  { "q": "Claude ile kod incelemesi nasıl bir geri bildirim döngüsüyle yapılır?", "course": "ai native sdlc playbook" },
+  { "q": "AI yeteneklerinin sınırları nelerdir, halüsinasyonla nasıl başa çıkılır?", "course": "ai capabilities and limitations" },
+  { "q": "Bu notlara göre bir projenin teslim aşamaları nasıl yönetilir?", "course": "delivery methodology" },
+  { "q": "Claude platformunda model aileleri ve kullanım alanları nelerdir?", "course": "claude platform & model foundations" },
+  { "q": "Claude Code günlük kullanımda hangi pratik ipuçları öneriliyor?", "course": "claude code in action" },
+  { "q": "Claude Code'da hook nedir, hangi olaylara bağlanır?", "course": "claude code 101" },
+  { "q": "Bağlam penceresi neden çalışma belleği gibi davranır, ne anlama gelir?", "course": "ai capabilities and limitations" },
+  { "q": "Bir AI projesinin pilotu nasıl tasarlanır?", "course": "delivery methodology" },
+  { "q": "Claude Code'da permission modları nelerdir?", "course": "claude code in action" },
+  { "q": "Yazdığım skill'leri başkalarıyla nasıl paylaşırım?", "course": "introduction to agent skills" },
+  { "q": "MCP'de resource tanımlama nasıl yapılır?", "course": "introduction to model context protocol" },
+  { "q": "Kod incelemede doğrulayıcı alt ajan ne işe yarar?", "course": "ai native sdlc playbook" },
+  { "q": "CLAUDE.md dosyası ne işe yarar, ne yazılır?", "course": "claude code 101" },
+  { "q": "Üretken AI'nın çıktısı neden her seferinde farklı olabilir?", "course": "ai capabilities and limitations" },
+  { "q": "Claude Code ile uzun oturumları nasıl yönetirim?", "course": "claude code in action" }
+]

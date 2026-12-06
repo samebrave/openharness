@@ -1,0 +1,19 @@
+{
+  "name": "vault-qa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aşama 2: vault üstünde kaynak gösteren Q&A ajanı",
+  "scripts": {
+    "naif": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/naif.ts",
+    "retrieval": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/retrieve-run.ts",
+    "answer": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/answer-run.ts",
+    "score": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/score.ts",
+    "traps": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/trap-run.ts",
+    "chat": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/chat-run.ts",
+    "embed": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/embed-experiment.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2"
+  }
+}
