@@ -1,0 +1,13 @@
+{
+  "name": "review-crew",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aşama 4: paralel kod inceleme ajanı — 3 uzman + 1 sentezci",
+  "scripts": {
+    "test": "../loopkit/node_modules/.bin/tsx --test src/contract.test.ts"
+  },
+  "dependencies": {
+    "zod": "^3.24.0"
+  }
+}
