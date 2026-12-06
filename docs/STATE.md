@@ -5,7 +5,7 @@ Tek doğruluk kaynağı. Her oturum sonunda güncellenir; yeni oturum buradan ba
 ## Şu an
 
 - **Tarih:** 2026-12-06
-- **Aşama:** 5 — Harness mastery: **tamamlandı** (görev 1-7; kanıt `journal/2026-12-07.md`). 2 skill (.vibe/skills), 3 hook (.vibe/hooks.toml, canlı kanıtlı), headless (lab-harness/headless.sh), CI kapısı (ci.yml + EVAL_BREAK kanıtı), retro tablosu. Sırada: aşama 6 (`stages/06-capstone.md`).
+
 - **Durum (aşama 5):** görev 1-3 tamam (envanter, 2 skill `.vibe/skills/'te`, 3 hook `.vibe/hooks.toml`'da — kanıtlar journal/2026-12-07.md). Kalan: görev 4 (izin modeli), 5 (headless CI örneği), 6 (CI kapısı), 7 (retro tablosu).
 - **Durum:** evalset kuruldu ve koşuldu: golden set 20 görev, 6 grader tipi, LLM judge (ernie, flint yedek), sıralı runner + rapor, pass-rate kapısı. **Full: 18/20 (%90), $0.0035, 262 s; smoke 7/8 (36 s — 3 dk kriteri ✓). Kır-kırmızı döngüsü canlı: EVAL_BREAK=1 → 3/8 → kapı DURDURULDU → yeşile dönüş.** Kalıcı kırmızılar: e03 (4D bölüm-granülaritesi), z04 (diller arası). Aşama 2 tamamen kapandı (formal set kaynaksız 0/20 ✓, 30 mesaj sohbet 0/15 taşma ✓, embedding deneyi: nomic BM25'i geçemedi). Test toplamı: vault-qa 18 + loopkit 30.
 - **Bütçe:** ~0.045 USD harcandı (program hedefi: toplam < 30 USD; anahtar kotası kalan ~1.40)

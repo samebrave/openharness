@@ -1,0 +1,780 @@
+{
+ "kayitlar": {
+  "e51414eadd1613b3": {
+   "hash": "e51414eadd1613b3",
+   "ilkGorulme": "2026-12-06T17:45:55.486Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "54be891d2fb219f2": {
+   "hash": "54be891d2fb219f2",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "587817dfd210a8f3": {
+   "hash": "587817dfd210a8f3",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "60044c3c305c85d3": {
+   "hash": "60044c3c305c85d3",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "8122773b23787517": {
+   "hash": "8122773b23787517",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "d3d1285de1b724d0": {
+   "hash": "d3d1285de1b724d0",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "640b3439b8a1aad5": {
+   "hash": "640b3439b8a1aad5",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "272be1857af8e34c": {
+   "hash": "272be1857af8e34c",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "f411ab8b600bfe12": {
+   "hash": "f411ab8b600bfe12",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "0457bd9a3185b16d": {
+   "hash": "0457bd9a3185b16d",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "054967bcaa769a80": {
+   "hash": "054967bcaa769a80",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "22b9d2c0f1a60472": {
+   "hash": "22b9d2c0f1a60472",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "19d2449d9cfc4da4": {
+   "hash": "19d2449d9cfc4da4",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "878c3e2962fc7a1e": {
+   "hash": "878c3e2962fc7a1e",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "4e2f61d425956412": {
+   "hash": "4e2f61d425956412",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "e2b64deef73bc906": {
+   "hash": "e2b64deef73bc906",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "47a30bc4fa7c3912": {
+   "hash": "47a30bc4fa7c3912",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "c76ad159eb2e850c": {
+   "hash": "c76ad159eb2e850c",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "0707d5d00d3cc6dd": {
+   "hash": "0707d5d00d3cc6dd",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "aedea444e76cea88": {
+   "hash": "aedea444e76cea88",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "68924aa9d316d06c": {
+   "hash": "68924aa9d316d06c",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "539acd46a1bc2be2": {
+   "hash": "539acd46a1bc2be2",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "40a8aff02fd6493e": {
+   "hash": "40a8aff02fd6493e",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "5cdb2f9989be24d9": {
+   "hash": "5cdb2f9989be24d9",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "b705297263039d9e": {
+   "hash": "b705297263039d9e",
+   "ilkGorulme": "2026-12-06T17:45:55.488Z",
+   "karara": [
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/01 - Kurs Haritası ve Makine Modeli.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/02 - Üretken AI Nedir.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/03 - Karakter ve Eğitim Aşamaları.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md",
+    "./ai capabilities and limitations/04 - Next Token Prediction.md"
+   ]
+  },
+  "99ea5e9996afa096": {
+   "hash": "99ea5e9996afa096",
+   "ilkGorulme": "2026-12-06T17:46:20.919Z",
+   "karara": []
+  },
+  "69c5299024437828": {
+   "hash": "69c5299024437828",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "57bc1a49c56b1b57": {
+   "hash": "57bc1a49c56b1b57",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "3e160183b6e1c80f": {
+   "hash": "3e160183b6e1c80f",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "16c381b49fd67565": {
+   "hash": "16c381b49fd67565",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "0be87aa64acea2f4": {
+   "hash": "0be87aa64acea2f4",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "0a872a158110b844": {
+   "hash": "0a872a158110b844",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "80054df3682ddd28": {
+   "hash": "80054df3682ddd28",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "3c27e57c14e5e0f7": {
+   "hash": "3c27e57c14e5e0f7",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "3757318d72e11737": {
+   "hash": "3757318d72e11737",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "43dd4fbac23784db": {
+   "hash": "43dd4fbac23784db",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "a1b1873f3a2ff14b": {
+   "hash": "a1b1873f3a2ff14b",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "d8f08abb86413dc9": {
+   "hash": "d8f08abb86413dc9",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "f8a562d068767d19": {
+   "hash": "f8a562d068767d19",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "f7f285d0555bd2a3": {
+   "hash": "f7f285d0555bd2a3",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "ebbf2b28a6218c2f": {
+   "hash": "ebbf2b28a6218c2f",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "8ae1e086b651610d": {
+   "hash": "8ae1e086b651610d",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "3e80cc4d22223464": {
+   "hash": "3e80cc4d22223464",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "a8b213b8ad661ab0": {
+   "hash": "a8b213b8ad661ab0",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "9cd87c23c9317188": {
+   "hash": "9cd87c23c9317188",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "645eb794f1d1a0e6": {
+   "hash": "645eb794f1d1a0e6",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "788a72dc1ad981de": {
+   "hash": "788a72dc1ad981de",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "b988f4dbe51501b0": {
+   "hash": "b988f4dbe51501b0",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "9982291c1a2911e4": {
+   "hash": "9982291c1a2911e4",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "38d349a92d2861f5": {
+   "hash": "38d349a92d2861f5",
+   "ilkGorulme": "2026-12-06T17:46:20.920Z",
+   "karara": []
+  },
+  "744fa038270ba0ca": {
+   "hash": "744fa038270ba0ca",
+   "ilkGorulme": "2026-12-06T17:51:38.505Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "442734589059982b": {
+   "hash": "442734589059982b",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "9e39d39d7fa58566": {
+   "hash": "9e39d39d7fa58566",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "8490459e03cee205": {
+   "hash": "8490459e03cee205",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "f345d0aa154d4ed7": {
+   "hash": "f345d0aa154d4ed7",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "897c36e9282a79ed": {
+   "hash": "897c36e9282a79ed",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "3f85dd8f17936c75": {
+   "hash": "3f85dd8f17936c75",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "4fd03b671efe1c43": {
+   "hash": "4fd03b671efe1c43",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "46af650f83e226fa": {
+   "hash": "46af650f83e226fa",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "8d5c724981aa2268": {
+   "hash": "8d5c724981aa2268",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "4fcf79b7301c0c31": {
+   "hash": "4fcf79b7301c0c31",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "9092fb39d4fa11ff": {
+   "hash": "9092fb39d4fa11ff",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "5d72b57ed1489117": {
+   "hash": "5d72b57ed1489117",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "0853e94584a3831c": {
+   "hash": "0853e94584a3831c",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "0d8a0fb7cdf651c0": {
+   "hash": "0d8a0fb7cdf651c0",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "ef64e5f90f458ea0": {
+   "hash": "ef64e5f90f458ea0",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "1ed2c05ec6be5ed7": {
+   "hash": "1ed2c05ec6be5ed7",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "ee268b79c49f0929": {
+   "hash": "ee268b79c49f0929",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "729f35710afdfe65": {
+   "hash": "729f35710afdfe65",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "6ddacaf744a3fa77": {
+   "hash": "6ddacaf744a3fa77",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "d39cbe4e7d1e0c56": {
+   "hash": "d39cbe4e7d1e0c56",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "e517a2a4535557fa": {
+   "hash": "e517a2a4535557fa",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "a08fe9f571ebc8e3": {
+   "hash": "a08fe9f571ebc8e3",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "8f4dbc31c454537d": {
+   "hash": "8f4dbc31c454537d",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  },
+  "6125144d07854585": {
+   "hash": "6125144d07854585",
+   "ilkGorulme": "2026-12-06T17:51:38.506Z",
+   "karara": [
+    "claude certified developer foundations/Accelerators & IP Contribution/15 - Recap - Five Takeaways.md",
+    "claude certified developer foundations/Accelerators & IP Contribution/16 - Glossary.md"
+   ]
+  }
+ },
+ "toplamCalistirma": 3
+}
