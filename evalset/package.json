@@ -1,0 +1,11 @@
+{
+  "name": "evalset",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aşama 3: eval harness — loopkit + vault-qa görevleri, graders, judge, kapı",
+  "scripts": {
+    "eval": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/runner.ts",
+    "gate": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/gate.ts"
+  }
+}

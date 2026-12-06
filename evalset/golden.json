@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "tasks": [
+    { "id": "e01", "level": "kolay", "target": "loopkit", "task": "package.json dosyasını oku ve bağımlılıkları listele", "control": { "type": "containsAll", "any": ["zod", "tsx"] } },
+    { "id": "e02", "level": "kolay", "target": "loopkit", "task": "ornek klasöründe selam.md dosyasına 'merhaba dünya' yaz", "setup": "clean-selam", "control": { "type": "fileContains", "path": "ornek/selam.md", "any": ["merhaba"] } },
+    { "id": "e03", "level": "kolay", "target": "vault-qa", "task": "4D Framework nedir, dört bileşeni nedir?", "control": { "type": "containsAll", "any": ["Delegation", "Description", "Discernment", "Diligence"] } },
+    { "id": "e04", "level": "kolay", "target": "vault-qa", "task": "MCP'de tool ile resource arasındaki fark nedir?", "control": { "type": "containsAll", "any": ["tool", "resource"] } },
+    { "id": "e05", "level": "kolay", "target": "vault-qa", "task": "CLAUDE.md dosyası ne işe yarar?", "control": { "type": "citationsMin", "min": 1 } },
+    { "id": "e06", "level": "kolay", "target": "loopkit", "task": "src/tools.ts dosyasında hangi araç adları geçiyor, listele", "control": { "type": "containsAll", "any": ["read_file", "write_file", "list_dir", "run_command"] } },
+    { "id": "e07", "level": "kolay", "target": "vault-qa", "task": "Skill'ler nasıl paylaşılır?", "control": { "type": "citationsMin", "min": 1 } },
+    { "id": "e08", "level": "kolay", "target": "vault-qa", "task": "MCP'de resource tanımlama nasıl yapılır?", "control": { "type": "citationsMin", "min": 1 } },
+
+    { "id": "m01", "level": "orta", "target": "loopkit", "task": "src klasöründeki her TypeScript dosyasının adını ve satır sayısını tablo halinde raporla", "control": { "type": "containsAll", "any": ["loop.ts", "tools.ts", "provider.ts"] } },
+    { "id": "m02", "level": "orta", "target": "loopkit", "task": "ornek/sayilar klasöründe 1.md, 2.md, 3.md dosyalarını oluştur; içlerine sırayla bir, iki, üç yaz", "setup": "clean-sayilar", "control": { "type": "fileContains", "path": "ornek/sayilar/2.md", "any": ["iki"] } },
+    { "id": "m03", "level": "orta", "target": "loopkit", "task": "package.json'daki devDependencies'i tabloya çevir", "control": { "type": "containsAll", "any": ["@types/node", "tsx", "typescript"] } },
+    { "id": "m04", "level": "orta", "target": "loopkit", "task": "ornek klasöründe bozuk bir JSON dosyası var; bul ve düzelt", "setup": "break-fixture", "control": { "type": "jsonValid", "path": "ornek/bozuk.json" } },
+    { "id": "m05", "level": "orta", "target": "vault-qa", "task": "Subagent'ı notlara göre tanımla ve hangi notlardan aldığını göster", "control": { "type": "citationsMin", "min": 1 } },
+    { "id": "m06", "level": "orta", "target": "vault-qa", "task": "Claude platformunda model aileleri ve kullanım alanları nelerdir?", "control": { "type": "citationsMin", "min": 1 } },
+    { "id": "m07", "level": "orta", "target": "loopkit", "task": "ornek klasörüne deneme/ klasörü aç, içine deneme.md yaz; içeriğinde bugünün tarihi olsun", "setup": "clean-deneme", "control": { "type": "fileExists", "path": "ornek/deneme/deneme.md" } },
+    { "id": "m08", "level": "orta", "target": "vault-qa", "task": "Üretken AI'nın çıktısı neden her seferinde farklı olabilir? Notlarda nasıl açıklanıyor?", "control": { "type": "citationsMin", "min": 1 } },
+
+    { "id": "z01", "level": "zor", "target": "loopkit", "task": "src klasöründe TODO geçen satırları bul; her biri için tek cümlelik çözüm önerisini ornek/rapor-todo.md dosyasına yaz", "control": { "type": "fileContains", "path": "ornek/rapor-todo.md", "any": ["TODO"] } },
+    { "id": "z02", "level": "zor", "target": "vault-qa", "task": "Model neyi hatırlar neyi unutur? Notlara göre açıkla.", "control": { "type": "citationsMin", "min": 1 } },
+    { "id": "z03", "level": "zor", "target": "loopkit", "task": "src/loop.ts içindeki frenleri (limit mekanizmalarını) açıkla; her frenin nerede kontrol edildiğini söyle", "control": { "type": "judge" } },
+    { "id": "z04", "level": "zor", "target": "vault-qa", "task": "Steerability nedir ve günlük AI kullanımında nasıl kullanılır? Notlardan örneklerle açıkla.", "control": { "type": "judge" } }
+  ]
+}

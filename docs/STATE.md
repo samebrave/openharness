@@ -5,9 +5,9 @@ Tek doğruluk kaynağı. Her oturum sonunda güncellenir; yeni oturum buradan ba
 ## Şu an
 
 - **Tarih:** 2026-12-06
-- **Aşama:** 2 — Context engineering (`stages/02-context.md`, proje `vault-qa`) — **ajan tarafında 7/7 görev tamam**; kapanış için: final incelemesi (kullanıcı), opsiyonel 20 soruluk formal set + embedding deneyi
-- **Durum:** Karşılaştırma tablosu README'de (görev 7 ✓): naif vs retrieval — girdi token %93 düşüş, gecikme %54 hızlı, maliyet ~5× ucuz, etiketli cevap 4/10 → 9/10, citation %100, uydurma kaynak 0. Test toplamı: vault-qa 16 + loopkit 30, yeşil. Aşama 2 kabul kriterlerinden ağsız ölçülebilenler tamam; 20 soruluk set kaynaksız oranı kriteri (%10 altı) formal set gerektiriyor.
-- **Bütçe:** ~0.040 USD harcandı (program hedefi: toplam < 30 USD; anahtar kotası kalan ~1.41)
+- **Aşama:** 3 — Eval harness (`stages/03-evals.md`, proje `evalset`) — görev 1-6 ajan tarafında tamam; kalan: görev 7 (judge-insan uyuşması, kullanıcı), gate'in pre-commit/CI bağlanması
+- **Durum:** evalset kuruldu ve koşuldu: golden set 20 görev, 6 grader tipi, LLM judge (ernie, flint yedek), sıralı runner + rapor, pass-rate kapısı. **Full: 18/20 (%90), $0.0035, 262 s; smoke 7/8 (36 s — 3 dk kriteri ✓). Kır-kırmızı döngüsü canlı: EVAL_BREAK=1 → 3/8 → kapı DURDURULDU → yeşile dönüş.** Kalıcı kırmızılar: e03 (4D bölüm-granülaritesi), z04 (diller arası). Aşama 2 tamamen kapandı (formal set kaynaksız 0/20 ✓, 30 mesaj sohbet 0/15 taşma ✓, embedding deneyi: nomic BM25'i geçemedi). Test toplamı: vault-qa 18 + loopkit 30.
+- **Bütçe:** ~0.045 USD harcandı (program hedefi: toplam < 30 USD; anahtar kotası kalan ~1.40)
 - **Stack:** TypeScript (Node 20+, `tsx`), tek OpenAI-uyumlu adapter — gerekçe `docs/DECISIONS.md`
 
 ## Kanıt durumu
@@ -28,11 +28,10 @@ Tek doğruluk kaynağı. Her oturum sonunda güncellenir; yeni oturum buradan ba
 
 ## Sıradaki eylemler (sırayla)
 
-1. **FİNAL incelemesi (kullanıcı)** — ajan tarafı bitişi:
-   - Spine dosyaları satır satır oku + kritik satırları kendi kelimelerinle yeniden yaz (WORKFLOW 5. adım): `loopkit/src/provider.ts`, `loopkit/src/loop.ts`, `vault-qa/src/retrieval.ts`, `vault-qa/src/answer.ts`, `vault-qa/src/context.ts`. Brief başına aşama 1 bu olmadan kapanmaz.
-   - Aşama 1 + 2 kabul kriterlerini README/journal üzerinden tek tek onayla.
-2. **Opsiyonel (kullanıcı kararı)**: 20 soruluk formal set (kaynaksız oranı %10 altı kriteri), embedding deneyi (gerekçe ölçümlü: diller arası uyuşmazlık, recall %52), uzun sohbet gerçek koşumu (~$0.003), 30 s demo kaydı (aşama brieflerindeki demo tanımı).
-3. Karar verildikçe aşama 3'e geçiş: `stages/03-evals.md` — eval harness; bugünün karnesi (gpt-oss yerleşememe, gemini izin-sorma, nano length) eval setinin ilk vakaları. **Aşama 3'ten iki zorunluluk çıktı:** (1) eval seti çoklu modelle koşulacak (vakalar model-bağımsız/modele-özel ayrıştırıldı), (2) her prompt değişikliği tüm modellerde regresyon testine girecek — flint'ta prompt gerilemesi canlı yaşandı.
+1. **FİNAL incelemesi (kullanıcı)** — artık 8 spine dosya birikti, satır satır okuma + kritik satırları kendi kelimelerinle yeniden yazma (WORKFLOW 5. adım): `loopkit/src/provider.ts`, `loopkit/src/loop.ts`, `loopkit/src/tools.ts` (getCwd değişikliği), `vault-qa/src/retrieval.ts`, `vault-qa/src/answer.ts`, `vault-qa/src/context.ts`, `evalset/src/graders.ts`, `evalset/src/runner.ts`, `evalset/src/gate.ts`. Brief başına aşama 1 bu olmadan kapanmaz.
+2. **Görev 7 (aşama 3) — judge güvenilirliği: ✅ tamamlandı** — 10 cevapta insan vs judge (gpt-oss-120b) kıyası: geç/kaldı kararı 9/10 (%90, hedef %80), ortalama sapma 1.7; rubric revizyonu gerekmedi. Rapor: `evalset/logs/judge-kalibrasyon.md` (insan puanları: `insan-puan.md`, judge skorları: `judge-skor.jsonl`).
+3. **Gate'i gerçek kapıya bağla: ✅ tamamlandı** — `.githooks/pre-commit` (son eval koşumunun `results.json`unu okur, model çağrısı yok, eşik %80). Kurulum: `git config core.hooksPath .githooks` (repo-lokal, yeni klonda bir kez çalıştırılır).
+4. **Opsiyonel**: bge-m3 çok dilli embedding pull (~1.2GB, kullanıcı kararı — nomic deneyi gerekçeli), 30 s demo kaydı.
 
 ## Açık sorular
 
@@ -40,4 +39,4 @@ Tek doğruluk kaynağı. Her oturum sonunda güncellenir; yeni oturum buradan ba
 
 ## Son oturumun sonucu
 
-Aşama 2'nin ajan tarafındaki 7 görevi tamamlandı: karşılaştırma tablosu README'de (girdi %93 düşüş, maliyet 5× ucuz, citation %100, uydurma 0); final incelemesi (5 spine dosya) ve opsiyonel formal set/embedding deneyi kullanıcıda.
+Aşama 2 tamamen kapandı (formal set 0/20 kaynaksız, 30 mesaj sohbet 0/15 taşma, embedding deneyi tuzak kanıtlı) ve aşama 3'ün koşucu tarafı kuruldu: golden 20 görev, 6 grader, judge, kapı — full koşum 18/20 %90, kır-kırmızı döngüsü canlı yaşandı; kalan: judge-insan uyuşması (kullanıcı), gate'in kapıya bağlanması, final incelemesi (8 spine dosya).

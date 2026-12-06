@@ -19,7 +19,9 @@ import type { JsonSchema, ToolCall, ToolDefinition, ToolResult } from './types.t
 
 const run = promisify(execFile);
 
-const CWD = process.cwd();
+/** Çalışma dizini çağrı anında okunur: eval runner gibi farklı köklerden koşan
+ *  konuklar (chdir) doğru dizinde çalışsın. Sabit CWD modül yükleme anına yapışırdı. */
+const getCwd = () => process.cwd();
 const READ_LIMIT_BYTES = 200_000;
 const OUTPUT_LIMIT_CHARS = 8_000;
 const COMMAND_TIMEOUT_MS = 30_000;
@@ -80,8 +82,8 @@ export function toolDefinitions(): ToolDefinition[] {
 // ---------------------------------------------------------------- güvenlik
 
 function insideCwd(target: string): boolean {
-  const resolved = path.resolve(CWD, target);
-  return resolved === CWD || resolved.startsWith(CWD + path.sep);
+  const resolved = path.resolve(getCwd(), target);
+  return resolved === getCwd() || resolved.startsWith(getCwd() + path.sep);
 }
 
 const ALLOWED_COMMANDS: string[][] = [
@@ -128,7 +130,7 @@ function checkArgv(argv: string[]): { argv: string[] } | { error: string } {
 // ---------------------------------------------------------------- araç gövdeleri
 
 async function readFileTool(args: z.infer<typeof readFileArgs>): Promise<ToolResult> {
-  const content = await readFile(path.resolve(CWD, args.path), 'utf8');
+  const content = await readFile(path.resolve(getCwd(), args.path), 'utf8');
   if (content.length > READ_LIMIT_BYTES) {
     return {
       ok: true,
@@ -142,14 +144,14 @@ async function writeFileTool(args: z.infer<typeof writeFileArgs>): Promise<ToolR
   if (!insideCwd(args.path)) {
     return { ok: false, error: `yazma reddedildi: yol çalışma dizini dışında (${args.path})` };
   }
-  const target = path.resolve(CWD, args.path);
+  const target = path.resolve(getCwd(), args.path);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, args.content, 'utf8');
-  return { ok: true, content: `yazıldı: ${path.relative(CWD, target)} (${args.content.length} karakter)` };
+  return { ok: true, content: `yazıldı: ${path.relative(getCwd(), target)} (${args.content.length} karakter)` };
 }
 
 async function listDirTool(args: z.infer<typeof listDirArgs>): Promise<ToolResult> {
-  const entries = await readdir(path.resolve(CWD, args.path), { withFileTypes: true });
+  const entries = await readdir(path.resolve(getCwd(), args.path), { withFileTypes: true });
   const lines = entries
     .map((entry) => (entry.isDirectory() ? `${entry.name}/` : entry.name))
     .sort((a, b) => a.localeCompare(b));
@@ -171,7 +173,7 @@ async function runCommandTool(args: z.infer<typeof runCommandArgs>): Promise<Too
   }
   try {
     const { stdout, stderr } = await run(command, rest, {
-      cwd: CWD,
+      cwd: getCwd(),
       timeout: COMMAND_TIMEOUT_MS,
       maxBuffer: 4 * 1024 * 1024,
     });

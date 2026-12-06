@@ -57,7 +57,8 @@ function toWireMessage(message: Message): Record<string, unknown> {
         role: 'assistant',
         content: message.content === '' ? null : message.content,
       };
-      if (message.toolCalls.length > 0) {
+      // toolCalls alanı olmayan düz metin assistant mesajı meşrudur; yoksa boş kabul edilir.
+      if ((message.toolCalls ?? []).length > 0) {
         wire.tool_calls = message.toolCalls.map((call) => ({
           id: call.id,
           type: 'function',
