@@ -1,0 +1,24 @@
+# Aşama 5 görev 3 — üç kapı. Ayrıntı: journal/2026-12-07.md
+
+# 1) Tehlikeli kabuk komutu kapısı (sstack guard.py portı)
+[[hooks]]
+name = "tehlikeli-komut-kapisi"
+type = "pre_tool"
+match = "re:bash|process_start"
+strict = true
+command = "loopkit/node_modules/.bin/tsx .vibe/hooks/guard.ts"
+
+# 2) .env yazma koruması — API anahtarları ajana ait değildir
+[[hooks]]
+name = "env-yazma-kapisi"
+type = "pre_tool"
+match = "write_file|edit"
+strict = true
+command = "loopkit/node_modules/.bin/tsx .vibe/hooks/env-kapisi.ts"
+
+# 3) Tur sonu tip kontrolü — tsc kırıksa tur reddedilir (post_agent retry)
+[[hooks]]
+name = "tur-sonu-tip-kontrolu"
+type = "post_agent"
+match = "main"
+command = "loopkit/node_modules/.bin/tsx .vibe/hooks/tip-kontrol.ts"

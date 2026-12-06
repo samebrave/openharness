@@ -1,0 +1,34 @@
+# Görev 6 — doğrulama kapısı: tip + test + eval smoke + gate. Üçü geçmezse PR açılmaz.
+# Not: eval smoke gerçek model çağrısı yapar; OPENROUTER_API_KEY repo secret'ı olmalı.
+name: dogrulama-kapisi
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  kapi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Tip kontrolü (loopkit)
+        run: cd loopkit && npx tsc --noEmit
+      - name: Testler (loopkit)
+        run: cd loopkit && npm test
+      - name: Testler (vault-qa)
+        run: cd vault-qa && npm test
+      - name: Eval smoke (gerçek model çağrısı — OPENROUTER_API_KEY secret'ı gerekir)
+        run: cd evalset && npm run eval -- --smoke
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - name: Headless ajan örneği (tek komut: görev → JSON sonuç + maliyet)
+        run: lab-harness/headless.sh "src/env.ts dosyasını oku ve CONFIG alanlarının adlarını tek satırda listele"
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - name: Regresyon kapısı
+        run: cd evalset && npm run gate

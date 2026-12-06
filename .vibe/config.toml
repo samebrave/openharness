@@ -1,0 +1,28 @@
+# Aşama 5 görev 4 — izin modeli (proje kapsamı)
+# Kural: keşif/ölçüm geniş, yazma dar, yayın (push/deploy) yok — insan kapısında.
+# Kaynak: bu programın gerçek komut geçmişi (journal/2026-12-07.md envanteri).
+
+[tools.bash]
+allowlist_extra = [
+  "npm test",
+  "npm run eval",
+  "npm run gate",
+  "npx tsc",
+  "git status",
+  "git diff",
+  "git log",
+  "git add",
+  "git commit",
+  "rg",
+  "jq",
+  "wc",
+  "cat",
+  "head",
+  "tail",
+  "sort",
+  "uniq",
+  "grep",
+]
+
+# Bilinçli olarak DIŞARIDA (onay sorar, gürültü değil güvenlik):
+# rm, git push, git reset, git clean, sed -i (dosya yazar), python3 (serbest kod), curl
