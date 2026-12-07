@@ -17,17 +17,25 @@ export type CrewSonucu = {
 
 const UZMAN_TIMEOUT_MS = 120_000;
 
-/** Tek uzmanı zaman aşımıyla çalıştırır. */
+/** Tek uzmanı zaman aşımıyla çalıştırır; timer çözümlenince temizlenir (sızıntı yok). */
 async function zamanAsimli<T>(is: Promise<T>, ms: number, rol: string): Promise<T> {
-  return Promise.race([
-    is,
-    new Promise<never>((_, reddet) =>
-      setTimeout(() => reddet(new Error(`uzman ${rol} zaman aşımı (${ms / 1000} s)`)), ms),
-    ),
-  ]);
+  let zamanlayici: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      is,
+      new Promise<never>((_, reddet) => {
+        zamanlayici = setTimeout(() => reddet(new Error(`uzman ${rol} zaman aşımı (${ms / 1000} s)`)), ms);
+      }),
+    ]);
+  } finally {
+    if (zamanlayici) clearTimeout(zamanlayici);
+  }
 }
 
-/** 3 uzmanı paralel çalıştırır; hata izolasyonlu — biri patlarsa diğerleri döner. */
+/**
+ * 3 uzmanı paralel çalıştırır; hata izolasyonlu — biri patlarsa diğerleri döner.
+ * `calistir` ve `timeoutMs` test enjeksiyonu içindir (varsayılan: gerçek uzman).
+ */
 export async function runCrew(
   roller: ('guvenlik' | 'performans' | 'api-uyum')[],
   dosyalar: { yol: string; icerik: string }[],
@@ -35,14 +43,16 @@ export async function runCrew(
   subtaskId: string,
   /** Rol bazlı model override'u (katmanlama / test için). */
   configOverrides?: Partial<Record<'guvenlik' | 'performans' | 'api-uyum', Config>>,
+  calistir: (istek: Parameters<typeof runExpert>[0]) => Promise<Result> = runExpert,
+  timeoutMs: number = UZMAN_TIMEOUT_MS,
 ): Promise<CrewSonucu> {
   const baslangic = Date.now();
 
   const cözümler = await Promise.allSettled(
     roller.map((rol) =>
       zamanAsimli(
-        runExpert({ subtaskId, rol, dosyalar, config: configOverrides?.[rol] ?? config }),
-        UZMAN_TIMEOUT_MS,
+        calistir({ subtaskId, rol, dosyalar, config: configOverrides?.[rol] ?? config }),
+        timeoutMs,
         rol,
       ),
     ),

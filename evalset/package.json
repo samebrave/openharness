@@ -6,7 +6,8 @@
   "description": "eval harness — loopkit + vault-qa görevleri, graders, judge, kapı",
   "scripts": {
     "eval": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/runner.ts",
-    "gate": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/gate.ts"
+    "gate": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/gate.ts",
+    "test": "../loopkit/node_modules/.bin/tsx --test src/*.test.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

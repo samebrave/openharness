@@ -31,12 +31,14 @@ jobs:
           for p in loopkit vault-qa evalset review-crew triage-agent; do
             (cd $p && ./node_modules/.bin/tsc --noEmit)
           done
-      - name: Testler (loopkit + vault-qa + review-crew + triage-agent)
+      - name: Testler (loopkit + vault-qa + evalset + review-crew + triage-agent + kapılar)
         run: |
           (cd loopkit && npm test)
           (cd vault-qa && npm test)
+          (cd evalset && npm test)
           (cd review-crew && npm test)
           (cd triage-agent && npm test)
+          node --test .vibe/hooks/kapilar.test.ts
       - name: Eval smoke (gerçek model çağrısı — OPENROUTER_API_KEY secret'ı gerekir)
         run: cd evalset && npm run eval -- --smoke
         env:

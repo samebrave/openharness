@@ -14,19 +14,21 @@ import type { Result } from './contract.ts';
  * varsa sessizce düşürme — maddeye çelişki etiketi ekle (brief: çelişkiyi işaretle).
  */
 export function tekrarEle(sonuclar: Result[]): Result[] {
-  const ilkBulgu = new Map<string, { bulgu: Result['bulgular'][number]; roller: Set<string> }>();
+  const ilkBulgu = new Map<string, { ilk: Result['bulgular'][number]; gosterilen: Result['bulgular'][number]; roller: Set<string> }>();
   for (const s of sonuclar) {
     for (const b of s.bulgular) {
       const anahtar = `${b.dosya}:${b.satir}`;
       const mevcut = ilkBulgu.get(anahtar);
       if (!mevcut) {
-        ilkBulgu.set(anahtar, { bulgu: b, roller: new Set([s.rol]) });
+        ilkBulgu.set(anahtar, { ilk: b, gosterilen: b, roller: new Set([s.rol]) });
       } else {
         mevcut.roller.add(s.rol);
-        if (b.baslik !== mevcut.bulgu.baslik && !mevcut.bulgu.aciklama.includes('çelişki:')) {
-          mevcut.bulgu = {
-            ...mevcut.bulgu,
-            aciklama: `${mevcut.bulgu.aciklama} [çelişki: ${s.rol} uzmanı farklı değerlendiriyor: "${b.baslik}"]`,
+        if (b.baslik !== mevcut.gosterilen.baslik && !mevcut.gosterilen.aciklama.includes('çelişki:')) {
+          // çelişkili bulgu YENİ nesneye taşınır; `ilk` referansı eşleştirmede kullanılır,
+          // böylece etiketlenen bulgu sessizce düşmez
+          mevcut.gosterilen = {
+            ...mevcut.gosterilen,
+            aciklama: `${mevcut.gosterilen.aciklama} [çelişki: ${s.rol} uzmanı farklı değerlendiriyor: "${b.baslik}"]`,
           };
         }
       }
@@ -37,7 +39,7 @@ export function tekrarEle(sonuclar: Result[]): Result[] {
     bulgular: s.bulgular
       .map((b) => {
         const girdi = ilkBulgu.get(`${b.dosya}:${b.satir}`);
-        return girdi && girdi.bulgu === b ? girdi.bulgu : null;
+        return girdi && girdi.ilk === b ? girdi.gosterilen : null;
       })
       .filter((b): b is Result['bulgular'][number] => b !== null),
   }));

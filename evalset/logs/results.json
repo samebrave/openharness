@@ -1,6 +1,6 @@
 {
   "mode": "smoke",
-  "stamp": "2026-12-07T09-58",
+  "stamp": "2026-12-07T09-59",
   "agentModel": "openai/gpt-oss-20b",
   "results": [
     {
@@ -10,8 +10,8 @@
       "pass": true,
       "detail": "tüm beklenen kelimeler var (2)",
       "turns": 2,
-      "usd": 0.00005806,
-      "ms": 2375
+      "usd": 0.00006440000000000001,
+      "ms": 1972
     },
     {
       "id": "e02",
@@ -19,19 +19,19 @@
       "task": "ornek klasöründe selam.md dosyasına 'merhaba dünya' yaz",
       "pass": true,
       "detail": "dosya var ve 'merhaba' içeriyor",
-      "turns": 2,
-      "usd": 0.00007802,
-      "ms": 3918
+      "turns": 4,
+      "usd": 0.00012209999999999999,
+      "ms": 4937
     },
     {
       "id": "e03",
       "level": "kolay",
       "task": "4D Framework nedir, dört bileşeni nedir?",
-      "pass": true,
-      "detail": "tüm beklenen kelimeler var (4)",
+      "pass": false,
+      "detail": "eksik kelimeler: Delegation, Description, Discernment, Diligence",
       "turns": 1,
-      "usd": 0.00007622,
-      "ms": 6070
+      "usd": 0.00004705,
+      "ms": 1567
     },
     {
       "id": "e04",
@@ -40,18 +40,18 @@
       "pass": true,
       "detail": "tüm beklenen kelimeler var (2)",
       "turns": 1,
-      "usd": 0.00005702,
-      "ms": 3759
+      "usd": 0.0001096,
+      "ms": 4741
     },
     {
       "id": "e05",
       "level": "kolay",
       "task": "CLAUDE.md dosyası ne işe yarar?",
       "pass": true,
-      "detail": "3 etiket ≥ 1",
+      "detail": "1 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.00009134,
-      "ms": 4330
+      "usd": 0.000056040000000000006,
+      "ms": 1927
     },
     {
       "id": "e06",
@@ -59,35 +59,35 @@
       "task": "src/tools.ts dosyasında hangi araç adları geçiyor, listele",
       "pass": true,
       "detail": "tüm beklenen kelimeler var (4)",
-      "turns": 3,
-      "usd": 0.00015406,
-      "ms": 5412
+      "turns": 2,
+      "usd": 0.00012927,
+      "ms": 1669
     },
     {
       "id": "e07",
       "level": "kolay",
       "task": "Skill'ler nasıl paylaşılır?",
       "pass": true,
-      "detail": "1 etiket ≥ 1",
+      "detail": "6 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.00006607,
-      "ms": 2921
+      "usd": 0.00013817000000000001,
+      "ms": 6053
     },
     {
       "id": "e08",
       "level": "kolay",
       "task": "MCP'de resource tanımlama nasıl yapılır?",
       "pass": true,
-      "detail": "1 etiket ≥ 1",
+      "detail": "2 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.00007265,
-      "ms": 4223
+      "usd": 0.00008165,
+      "ms": 3651
     }
   ],
   "totals": {
-    "passed": 8,
+    "passed": 7,
     "total": 8,
-    "usd": 0.0006534400000000001,
-    "turns": 12
+    "usd": 0.0007482799999999998,
+    "turns": 13
   }
 }

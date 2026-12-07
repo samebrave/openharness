@@ -65,22 +65,29 @@ export async function runExpert(istek: UzmanIstegi): Promise<Result> {
 }
 
 /** Model diakritikli yazabilir (yüksek/düşük) — enum'a normalize et. */
-function normalizeOnem(onem: string): Finding['onem'] {
-  const kucuk = onem.toLocaleLowerCase('tr').replace('ü', 'u').replace('ş', 's');
+export function normalizeOnem(onem: string): Finding['onem'] {
+  const kucuk = onem
+    .toLocaleLowerCase('tr')
+    .replaceAll('ü', 'u')
+    .replaceAll('ş', 's')
+    .replaceAll('ı', 'i')
+    .replaceAll('ö', 'o')
+    .replaceAll('ç', 'c')
+    .replaceAll('ğ', 'g');
   return (['kritik', 'yuksek', 'orta', 'dusuk'] as const).includes(kucuk as Finding['onem'])
     ? (kucuk as Finding['onem'])
     : 'orta';
 }
 
 /** Model cevabındaki "guven": 0-1 alanı; yoksa ya da aralık dışıysa 0.5. */
-function parseGuven(metin: string): number {
+export function parseGuven(metin: string): number {
   const eslesme = metin.match(/"guven"\s*:\s*([\d.]+)/);
   const guven = eslesme ? Number(eslesme[1]) : NaN;
   return Number.isFinite(guven) && guven >= 0 && guven <= 1 ? guven : 0.5;
 }
 
 /** Model metninden bulgular dizisini çıkarır; şema dışıysa boş liste (zod zaten doğrular). */
-function parseBulgular(metin: string): Finding[] {
+export function parseBulgular(metin: string): Finding[] {
   const cozumlu = metindenJson<{ bulgular?: Finding[] }>(metin);
   return Array.isArray(cozumlu?.bulgular) ? cozumlu.bulgular : [];
 }
