@@ -1,4 +1,4 @@
-# agent-lab
+# openharness
 
 Bu repo bir **öğrenme laboratuvarı**: agentic AI projelerini sıfırdan, artan zorlukta ve ölçerek geliştirme programı. Buradaki dokümanlar hafıza görevi görür: her yeni oturum programı baştan anlatmaz, buradan okur.
 
