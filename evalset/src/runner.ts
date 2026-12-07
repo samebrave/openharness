@@ -14,6 +14,7 @@
 
 import { appendFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { loadConfig, type Config } from '../../loopkit/src/env.ts';
 import { estimateUsd } from '../../loopkit/src/log.ts';
 import { VAULT_DIR } from '../../loopkit/src/vault.ts';
@@ -24,7 +25,8 @@ import { answerWithCitations } from '../../vault-qa/src/answer.ts';
 import { runGrader, type GraderResult } from './graders.ts';
 import { JUDGE_MODEL, JUDGE_SYSTEM_PROMPT, buildJudgeUserPrompt, parseVerdict, JUDGE_PASS_SCORE } from './judge-prompt.ts';
 
-const ROOT = '/Users/sam/Documents/GitHub/agent-lab';
+// Repo kökü modülün kendi konumundan türetilir: makineye gömülü yol olmaz (CI uyumlu).
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const GOLDEN = path.join(ROOT, 'evalset/golden.json');
 const OUT_DIR = path.join(ROOT, 'evalset/logs');
 

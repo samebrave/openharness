@@ -1,6 +1,6 @@
 {
   "mode": "smoke",
-  "stamp": "2026-12-07T08-09",
+  "stamp": "2026-12-07T09-58",
   "agentModel": "openai/gpt-oss-20b",
   "results": [
     {
@@ -10,8 +10,8 @@
       "pass": true,
       "detail": "tüm beklenen kelimeler var (2)",
       "turns": 2,
-      "usd": 0.00006358999999999999,
-      "ms": 2982
+      "usd": 0.00005806,
+      "ms": 2375
     },
     {
       "id": "e02",
@@ -19,19 +19,19 @@
       "task": "ornek klasöründe selam.md dosyasına 'merhaba dünya' yaz",
       "pass": true,
       "detail": "dosya var ve 'merhaba' içeriyor",
-      "turns": 4,
-      "usd": 0.0001095,
-      "ms": 3157
+      "turns": 2,
+      "usd": 0.00007802,
+      "ms": 3918
     },
     {
       "id": "e03",
       "level": "kolay",
       "task": "4D Framework nedir, dört bileşeni nedir?",
-      "pass": false,
-      "detail": "eksik kelimeler: Delegation, Description, Discernment, Diligence",
+      "pass": true,
+      "detail": "tüm beklenen kelimeler var (4)",
       "turns": 1,
-      "usd": 0.00013155,
-      "ms": 7480
+      "usd": 0.00007622,
+      "ms": 6070
     },
     {
       "id": "e04",
@@ -40,18 +40,18 @@
       "pass": true,
       "detail": "tüm beklenen kelimeler var (2)",
       "turns": 1,
-      "usd": 0.00008074,
-      "ms": 3626
+      "usd": 0.00005702,
+      "ms": 3759
     },
     {
       "id": "e05",
       "level": "kolay",
       "task": "CLAUDE.md dosyası ne işe yarar?",
       "pass": true,
-      "detail": "1 etiket ≥ 1",
+      "detail": "3 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.000050190000000000006,
-      "ms": 1930
+      "usd": 0.00009134,
+      "ms": 4330
     },
     {
       "id": "e06",
@@ -59,9 +59,9 @@
       "task": "src/tools.ts dosyasında hangi araç adları geçiyor, listele",
       "pass": true,
       "detail": "tüm beklenen kelimeler var (4)",
-      "turns": 2,
-      "usd": 0.00013525,
-      "ms": 2852
+      "turns": 3,
+      "usd": 0.00015406,
+      "ms": 5412
     },
     {
       "id": "e07",
@@ -70,8 +70,8 @@
       "pass": true,
       "detail": "1 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.00008485,
-      "ms": 3978
+      "usd": 0.00006607,
+      "ms": 2921
     },
     {
       "id": "e08",
@@ -80,14 +80,14 @@
       "pass": true,
       "detail": "1 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.00007097,
-      "ms": 2752
+      "usd": 0.00007265,
+      "ms": 4223
     }
   ],
   "totals": {
-    "passed": 7,
+    "passed": 8,
     "total": 8,
-    "usd": 0.0007266400000000002,
-    "turns": 13
+    "usd": 0.0006534400000000001,
+    "turns": 12
   }
 }
