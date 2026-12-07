@@ -1,5 +1,5 @@
 /**
- * orchestrator.ts — paralel uzman havuzu (aşama 4, görev 3).
+ * orchestrator.ts — paralel uzman havuzu.
  *
  * Hata izolasyonu: biri patlarsa diğerleri tamamlanır; hatalar raporda
  * "eksik kapsam" olarak taşınır. Her uzmanın kendi zaman aşımı var.

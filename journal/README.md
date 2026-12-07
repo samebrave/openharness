@@ -4,7 +4,7 @@
 
 ## Günlük oturum kaydı
 
-`0000-template.md`i kopyala, adını `YYYY-MM-DD.md` yap. 10 dakikada doldurulur; asıl değeri "ne öğrendim" ve "ne takıldı" satırlarıdır.
+`0000-template.md`i kopyala, adını `YYYY-MM-DD.md` yap. 10 dakikada doldurulur; asıl değeri "çıkarımlar" ve "ne takıldı" satırlarıdır.
 
 ## harness-log.md
 

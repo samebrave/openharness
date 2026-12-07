@@ -1,7 +1,7 @@
 /**
- * gate.ts — SPINE (ajan yazdı, kullanıcı finalde inceleyecek; WORKFLOW 5. adım).
+ * gate.ts — regresyon kapısı.
  *
- * Görev 6: regresyon kapısı. Son eval koşumunun pass-rate'i eşiğin altındaysa
+ * Son eval koşumunun pass-rate'i eşiğin altındaysa
  * non-zero exit — pre-commit/CI bu komutu çalıştırır ve bozuk değişikliği durdurur.
  *
  * Kullanım: npm run gate            → smoke eşiği (%80)

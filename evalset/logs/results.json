@@ -1,6 +1,6 @@
 {
   "mode": "smoke",
-  "stamp": "2026-12-06T19-57",
+  "stamp": "2026-12-07T08-09",
   "agentModel": "openai/gpt-oss-20b",
   "results": [
     {
@@ -10,8 +10,8 @@
       "pass": true,
       "detail": "tüm beklenen kelimeler var (2)",
       "turns": 2,
-      "usd": 0.00005928,
-      "ms": 2829
+      "usd": 0.00006358999999999999,
+      "ms": 2982
     },
     {
       "id": "e02",
@@ -20,8 +20,8 @@
       "pass": true,
       "detail": "dosya var ve 'merhaba' içeriyor",
       "turns": 4,
-      "usd": 0.00011655,
-      "ms": 4632
+      "usd": 0.0001095,
+      "ms": 3157
     },
     {
       "id": "e03",
@@ -30,7 +30,7 @@
       "pass": false,
       "detail": "eksik kelimeler: Delegation, Description, Discernment, Diligence",
       "turns": 1,
-      "usd": 0.00010971,
+      "usd": 0.00013155,
       "ms": 7480
     },
     {
@@ -40,8 +40,8 @@
       "pass": true,
       "detail": "tüm beklenen kelimeler var (2)",
       "turns": 1,
-      "usd": 0.00010622,
-      "ms": 6413
+      "usd": 0.00008074,
+      "ms": 3626
     },
     {
       "id": "e05",
@@ -50,8 +50,8 @@
       "pass": true,
       "detail": "1 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.00006358,
-      "ms": 3816
+      "usd": 0.000050190000000000006,
+      "ms": 1930
     },
     {
       "id": "e06",
@@ -59,19 +59,19 @@
       "task": "src/tools.ts dosyasında hangi araç adları geçiyor, listele",
       "pass": true,
       "detail": "tüm beklenen kelimeler var (4)",
-      "turns": 3,
-      "usd": 0.00015929,
-      "ms": 4618
+      "turns": 2,
+      "usd": 0.00013525,
+      "ms": 2852
     },
     {
       "id": "e07",
       "level": "kolay",
       "task": "Skill'ler nasıl paylaşılır?",
       "pass": true,
-      "detail": "8 etiket ≥ 1",
+      "detail": "1 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.00016456,
-      "ms": 6610
+      "usd": 0.00008485,
+      "ms": 3978
     },
     {
       "id": "e08",
@@ -80,14 +80,14 @@
       "pass": true,
       "detail": "1 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.00006267,
-      "ms": 2524
+      "usd": 0.00007097,
+      "ms": 2752
     }
   ],
   "totals": {
     "passed": 7,
     "total": 8,
-    "usd": 0.00084186,
-    "turns": 14
+    "usd": 0.0007266400000000002,
+    "turns": 13
   }
 }

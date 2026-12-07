@@ -1,6 +1,6 @@
-# Aşama 5 görev 3 — üç kapı. Ayrıntı: journal/2026-12-07.md
+# Üç kapı — tehlikeli komut, .env yazma koruması, tur sonu tip kontrolü. Ayrıntı: journal/2026-12-07.md
 
-# 1) Tehlikeli kabuk komutu kapısı (sstack guard.py portı)
+# 1) Tehlikeli kabuk komutu kapısı
 [[hooks]]
 name = "tehlikeli-komut-kapisi"
 type = "pre_tool"

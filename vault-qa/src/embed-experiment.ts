@@ -1,5 +1,5 @@
 /**
- * embed-experiment.ts — aşama 2 opsiyonel deneyi: embedding retrieval vs BM25.
+ * embed-experiment.ts — opsiyonel deney: embedding retrieval vs BM25.
  *
  * Gerekçe (ölçümlü): BM25 recall@5 %52 — kaçırmların nedeni diller arası uyuşmazlık
  * (Türkçe sorgu ↔ İngilizce not başlığı). Embedding anlamsal eşlemeyle bunu kapatır mı?

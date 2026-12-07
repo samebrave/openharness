@@ -1,5 +1,5 @@
 /**
- * gate.ts — yan etki kapısı (aşama 6, görev 5).
+ * gate.ts — yan etki kapısı.
  * Kapsam sözleşmesi kodla: tek izinli yazma hedefi reports/rapor.md.
  * Vault notlarına, git'e, issue/PR'a giden hiçbir yazma yolu yok — ajan
  * istese de bu fonksiyon reddeder.

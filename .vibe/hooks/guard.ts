@@ -1,5 +1,5 @@
 /**
- * pre_tool kapısı: tehlikeli kabuk komutlarını reddeder (sstack guard.py portları).
+ * pre_tool kapısı: tehlikeli kabuk komutlarını reddeder.
  * Karar tablosu: rm -rf /, git reset --hard, git clean -f, git checkout -- .
  * Geri döndürülebilir komutlar (normal push, build, test) geçer.
  */

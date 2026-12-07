@@ -1,5 +1,5 @@
 /**
- * expert.ts — tek inceleyici uzman (aşama 4, görev 2).
+ * expert.ts — tek inceleyici uzman.
  *
  * Bağlam izolasyonu: uzman dosya sistemi görmez, yalnız orkestratörün
  * verdiği dosya içeriklerini görür. Çıktı ResultSchema ile doğrulanır;

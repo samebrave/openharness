@@ -1,7 +1,7 @@
 /**
- * graders.ts — SPINE (ajan yazdı, kullanıcı finalde inceleyecek; WORKFLOW 5. adım).
+ * graders.ts — deterministik kontroller.
  *
- * Görev 2: deterministik kontroller. Judge çağrılmadan önce hepsi koşar; geçen görev
+ * Judge çağrılmadan önce hepsi koşar; geçen görev
  * judge'a gitmez (maliyet). Kontrol tipleri:
  *   containsAll  — cevap metninde listedeki HER kelime geçmeli
  *   fileExists   — belirtilen dosya oluşmuş olmalı

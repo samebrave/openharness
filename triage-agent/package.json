@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Aşama 6 capstone: vault bilgi triyaj ajanı — tarama, dedupe, doğrulanmış hipotez, haftalık rapor",
+  "description": "vault bilgi triyaj ajanı — tarama, dedupe, doğrulanmış hipotez, haftalık rapor",
   "scripts": {
     "test": "../loopkit/node_modules/.bin/tsx --test src/triage.test.ts",
     "scan": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/scan-run.ts"

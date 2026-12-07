@@ -1,7 +1,7 @@
 /**
- * judge-prompt.ts — SPINE (ajan yazdı, kullanıcı finalde inceleyecek; WORKFLOW 5. adım).
+ * judge-prompt.ts — LLM judge.
  *
- * Görev 3: LLM judge. Yalnız deterministik kontrolle yargılanamayan görevler için.
+ * Yalnız deterministik kontrolle yargılanamayan görevler için.
  *
  * Kararlar:
  *  - Rubric sabit maddeler: (1) görevi cevaplıyor mu, (2) iddialar kaynaklı mı/uydurma var mı,

@@ -1,5 +1,5 @@
 /**
- * synthesize.ts — sentezci (aşama 4, görev 4).
+ * synthesize.ts — sentezci.
  *
  * Sentezci YENİ KOD OKUMAZ: yalnız uzman Result'larındaki bulgu metinlerini
  * görür. Tekrarlar programatik olarak ele alınır (aynı dosya+satır), çelişkiler

@@ -1,6 +1,6 @@
 # MODELS
 
-Hedef: pahalı bir API'ye bağlanmadan, ajan mekaniğini öğrenecek kadar kaliteli ve ucuz bir kurulum. Tek kısıt gerçek: **tool calling** desteği ve yeterli bağlam penceresi.
+Hedef: pahalı bir API'ye bağlanmadan, ajan mekaniği için yeterli kalitede ve ucuz bir kurulum. Tek kısıt gerçek: **tool calling** desteği ve yeterli bağlam penceresi.
 
 ## Mimari: tek adapter, çoklu provider
 
@@ -15,18 +15,18 @@ Kendi yazacağın ~80 satırlık bir adapter, OpenAI-uyumlu `chat/completions` (
 
 **Kural:** provider adı koda sızmaz. `PROVIDER=openrouter|ollama|mistral` env değişkeni + `BASE_URL` + `MODEL` üçlüsü yeter.
 
-Lokal model için öneri: Ollama üstünde 7–14B sınıfı, tool-calling destekli bir model (Qwen / Llama sınıfı). Zayıf tool-calling burada bir hata değil, **ders**: aşama 1'de döngünün neden bozulduğunu bu sayede görürsün.
+Lokal model için öneri: Ollama üstünde 7–14B sınıfı, tool-calling destekli bir model (Qwen / Llama sınıfı). Zayıf tool-calling burada bir hata değil, **bilgi**: döngünün neden bozulduğunu bu sayede görürsün.
 
-## Model katmanı (aşama bazlı)
+## Model katmanı (bileşen bazlı)
 
-- **Aşama 1–2:** tek model yeter. Ucuz ama tool-calling'i sağlam bir model; iskeleti lokal modelle geliştir, sonucu ucuz bulut modeliyle doğrula.
-- **Aşama 3:** judge için ayrı model kullan (ajanla aynı model kendi çıktısını yargılarsa yanlılık artar). Judge'ı en ucuz yeterli modelle çalıştır; eval turları çok token yer.
-- **Aşama 4:** planlayıcı = güçlü model, işçiler = ucuz model. Maliyetin %70'i buradan düşer.
-- **Aşama 5–6:** tek "iyi" model + katı doğrulama. Gözetimsiz çalışmada ucuz model + sıkı kapı, pahalı model + gevşek kapıdan iyidir.
+- **Tek ajan (loopkit, vault-qa):** tek model yeter. Ucuz ama tool-calling'i sağlam bir model; iskeleti lokal modelle geliştir, sonucu ucuz bulut modeliyle doğrula.
+- **Evalset:** judge için ayrı model kullan (ajanla aynı model kendi çıktısını yargılarsa yanlılık artar). Judge'ı en ucuz yeterli modelle çalıştır; eval turları çok token yer.
+- **Çoklu ajan (review-crew):** planlayıcı = güçlü model, işçiler = ucuz model. Maliyetin %70'i buradan düşer.
+- **Gözetimsiz koşum (harness, triage):** tek "iyi" model + katı doğrulama. Gözetimsiz çalışmada ucuz model + sıkı kapı, pahalı model + gevşek kapıdan iyidir.
 
 ## Bütçe disiplini
 
-- Aşama başına hedef: 1–4 USD. Program toplamı: < 30 USD.
+- Bileşen başına hedef: 1–4 USD.
 - Her çağrıda `input_tokens / output_tokens / model / görev` logla; haftalık özete topla (`journal/`).
 - Geliştirme sırasında **lokal**, ölçüm sırasında **bulut**.
 - Uzun sistem prompt'u + tekrarlayan görev = prompt caching fırsatı; sağlayıcı destekliyorsa aç.
@@ -43,7 +43,7 @@ Lokal model için öneri: Ollama üstünde 7–14B sınıfı, tool-calling deste
 
 Kurslar Claude'a referans veriyor ama kavramlar (agent loop, tool schema, context engineering, subagent, skill, hook, MCP) provider-bağımsız. Ekonomik kısıt yüzünden Claude'a bağlanmıyoruz; aynı kavramları açık modellerle, hatta daha öğretici biçimde (hataları görerek) uygulayacaksın. Claude'a özgü bir şey gerekirse (ör. MCP implementasyon ayrıntısı) doküman okumak yeterli, API çağrısı şart değil.
 
-## Kurulum (aşama 1 başında, ~20 dk)
+## Kurulum (~20 dk)
 
 1. `.env.example`'ı `.env` olarak kopyala, `OPENROUTER_API_KEY` doldur.
 2. `ollama pull <tool-calling destekli model>` ve `ollama serve`.

@@ -62,7 +62,7 @@ Hedef "efficiency hissi" bu dört sayının düşmesidir; his değil.
 - **Skill ne zaman:** aynı prosedürü 3. kez anlattıysan. Gövde kontrol listesi olsun; description tetikleyici cümle olsun ("X yaparken kullan").
 - **AGENTS.md satırı ne zaman:** tek cümlelik kural (yol, isimlendirme, yasak araç).
 - **Hook ne zaman:** kural çiğnenmemeli (format, tip, test, tehlikeli komut).
-- **Kurulu 82 skill'i nerede kullanacaksın:** `research` (aşama 2'de retrieval kaynakları), `tdd` (aşama 3 ve 4), `diagnosing-bugs` (haftalık bug hunting), `code-review` (aşama 4'te kendi ajanının çıktısını denetlemek), `grilling` (aşama 5 ve 6 tasarımını sıkıştırmak), `prototype` (aşama 6'da fikir eleme), `writing-for-agents` (skill/AGENTS.md yazarken), `handoff` (oturum devri), Android skill'leri (aşama 4 ve 6'da gerçek kod tabanı işleri).
+- **Kurulu 82 skill'i nerede kullanacaksın:** `research` (retrieval kaynakları), `tdd`, `diagnosing-bugs` (haftalık bug hunting), `code-review` (ajan çıktısını denetlemek), `grilling` (tasarımı sıkıştırmak), `prototype` (fikir eleme), `writing-for-agents` (skill/AGENTS.md yazarken), `handoff` (oturum devri).
 - Skill yazdıktan sonra **tetiklendiğini test et**: aynı görevi üç farklı ifadeyle iste, her seferinde yüklendiğini gör. Yüklenmiyorsa description yanlış.
 
 ## Kötü kokular

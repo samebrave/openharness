@@ -1,7 +1,7 @@
 /**
- * runner.ts — SPINE (ajan yazdı, kullanıcı finalde inceleyecek; WORKFLOW 5. adım).
+ * runner.ts — eval koşucusu.
  *
- * Görev 4: koşucu. Golden set → ajan koşumu → graders → (gerekiyorsa) judge → sonuç.
+ * Golden set → ajan koşumu → graders → (gerekiyorsa) judge → sonuç.
  *
  * Kararlar:
  *  - Modlar: --smoke (kolaylar, ~80 s) | --full (20 görev). Varsayılan --smoke.
@@ -145,7 +145,7 @@ async function main(): Promise<void> {
 
     let grader: GraderResult = await runGrader(task.control, { answer, citations, cwd: path.join(ROOT, 'loopkit') });
 
-    // Görev 3: judge — yalnız deterministik kontrol yetmeyen görevlerde.
+    // judge — yalnız deterministik kontrol yetmeyen görevlerde.
     if (!grader.pass && grader.needsJudge) {
       // Judge modeli free havuzda: 429 olursa yedek modele düş (ajan modeli hariç).
       const judgeChain: Config[] = [judgeConfig, { ...judgeConfig, model: 'recursive/flint-v1.1:free' }];

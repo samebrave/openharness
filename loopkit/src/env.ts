@@ -1,6 +1,6 @@
 /**
  * env.ts — BENİM (iskelet). Provider seçimi ve sınırlar burada okunur.
- * Senin dosyaların: types.ts, provider.ts, tools.ts, loop.ts (bkz. stages/01-raw-loop.md)
+ * Senin dosyaların: types.ts, provider.ts, tools.ts, loop.ts
  */
 
 export type ProviderName = 'openrouter' | 'ollama' | 'mistral';

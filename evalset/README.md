@@ -1,6 +1,6 @@
 # evalset
 
-Aşama 3: eval harness — loopkit + vault-qa ajanlarını ölçen koşucu, graders, judge ve regresyon kapısı.
+eval harness — loopkit + vault-qa ajanlarını ölçen koşucu, graders, judge ve regresyon kapısı.
 
 ## Çalıştırma
 
@@ -16,7 +16,7 @@ npm run gate -- 0.9       # eşik override
 - Rapor: `logs/results.json` + `logs/rapor.md`; koşum geçmişi `logs/history.jsonl`
 - Eval koşumlarının loopkit logları `evalset/logs/eval-*.jsonl` altında (runner'dan koşulunca chdir sonrası modül sabiti nedeniyle evalset'e yazılır — bilinen not)
 
-## Grader tipleri (`src/graders.ts` — spine)
+## Grader tipleri (`src/graders.ts`)
 
 `containsAll` (cevapta beklenen kelimeler) · `fileExists` · `fileContains` · `jsonValid` · `citationsMin` · `judge` (deterministik kontrol yetmediğinde LLM judge — modeli ajan modelinden farklı: ernie, 429'da flint'e düşer).
 

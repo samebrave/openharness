@@ -1,8 +1,8 @@
 /**
- * naif.ts — aşama 2, görev 1: naif taban.
+ * naif.ts — naif taban.
  *
- * Kararlar (ajan yazdı; kullanıcı finalde gözden geçirebilir):
- *  - Brief'teki "tüm notları tek bağlama koy" tam korpus için fiziksel olarak imkansız:
+ * Kararlar:
+ *  - "Tüm notları tek bağlama koy" yaklaşımı tam korpus için fiziksel olarak imkansız:
  *    1.46 MB ≈ ~430k token, gpt-oss-20b bağlamı 131k. Bu yüzden naif'in çalıştırılabilir
  *    hali: her soru için bağlam = sorunun eşlendiği TEK ders klasörünün tüm notları.
  *    Klasör seçimi retrieval değil, sabit eşleme (questions.json'daki `course` alanı).

@@ -1,4 +1,4 @@
-# YYYY-MM-DD · Aşama N
+# YYYY-MM-DD · <bileşen>
 
 **Süre:** __ dk · **Harcanan:** __ USD · **Model(ler):** ...
 
@@ -6,7 +6,7 @@
 
 - 
 
-## Ne öğrendim (bakmadan anlatabildiğim)
+## Çıkarımlar
 
 - 
 
@@ -25,4 +25,4 @@
 
 ## Yarın ilk 20 dakika
 
-- (kapalı kitap yeniden yazılacak şey)
+- (öncelikli iş)

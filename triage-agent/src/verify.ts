@@ -1,5 +1,5 @@
 /**
- * verify.ts — hipotez doğrulama (aşama 6, görev 4).
+ * verify.ts — hipotez doğrulama.
  * Model hipotez üretir; KOD doğrular: dosya var mı, iddia edilen metin/başlık
  * gerçekten dosyada mı. Doğrulanmayan hipotez rapora düşmez.
  */

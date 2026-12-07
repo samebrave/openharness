@@ -1,6 +1,6 @@
 # loopkit
 
-Aşama 1 projesi: kendi ajan döngün. Framework yok, SDK yok — `fetch` + `while`.
+Kendi ajan döngün: framework yok, SDK yok — `fetch` + `while`.
 
 ## Hızlı başlangıç
 
@@ -10,7 +10,7 @@ cp .env.example .env      # sonra .env'i doldur (anahtar + model adı)
 npm run dev -- "repo kökünde TODO'ları bul ve rapora yaz"
 ```
 
-Şu an `npm run typecheck` bilerek **kırmızı**: `src/loop.ts` içinde `runTask` henüz yok. Kırmızıdan yeşile geçmek = aşama 1'in ilk yarısı.
+Şu an `npm run typecheck` bilerek **kırmızı**: `src/loop.ts` içinde `runTask` henüz yok. Kırmızıdan yeşile geçmek ilk hedef.
 
 ## Dosya sahipliği
 
@@ -25,7 +25,7 @@ npm run dev -- "repo kökünde TODO'ları bul ve rapora yaz"
 | `src/cli.ts` | iskelet | argüman → `runTask()` → çıktı |
 | `package.json`, `tsconfig.json` | iskelet | — |
 
-Ajan bu dört `sen` dosyasını düzenlemez; açıklar, test yazar, inceler. (`docs/WORKFLOW.md`)
+Ajan bu dört dosyayı düzenlemez; açıklar, test yazar, inceler.
 
 ## Komutlar
 
@@ -37,4 +37,4 @@ cat logs/<runId>.jsonl   # tur tur token/maliyet
 
 ## Bitti sayılır
 
-`stages/01-raw-loop.md` → "Kabul kriterleri". Özetle: aynı görev iki farklı provider'da çalışıyor, bozuk araç argümanında döngü çökmüyor, tur ve bütçe sınırı test edilmiş, üç görev tek komutla tamam.
+Kabul kriterleri özetle: aynı görev iki farklı provider'da çalışıyor, bozuk araç argümanında döngü çökmüyor, tur ve bütçe sınırı test edilmiş, üç görev tek komutla tamam.

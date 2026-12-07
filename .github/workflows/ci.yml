@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 10
     env:
       # CI'da vault yok: eval smoke retrieval görevleri gerçek vault ister.
-      # VAULT_DIR override'ı loopkit/src/vault.ts'ten okunur; CI fixture'ı aşama 6+ işi.
+      # VAULT_DIR override'ı loopkit/src/vault.ts'ten okunur.
       VAULT_DIR: ${{ github.workspace }}/vault-fixture
     steps:
       - uses: actions/checkout@v4

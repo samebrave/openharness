@@ -1,5 +1,5 @@
 /**
- * scan-run.ts — triage ajanı koşucusu (aşama 6: görevler 2, 3, 4, 5, 8, 9).
+ * scan-run.ts — triage ajanı koşucusu.
  *
  * Vault taraması → hash dedupe (hafıza) → model bulgu hipotezleri → kod doğrulama
  * (verify.ts) → TEK izinli yazma hedefi: reports/rapor.md → gözlemlenebilirlik

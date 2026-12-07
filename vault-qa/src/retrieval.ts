@@ -1,7 +1,7 @@
 /**
- * retrieval.ts — SPINE (ajan yazdı, kullanıcı finalde inceleyecek; WORKFLOW 5. adım uygulanacak).
+ * retrieval.ts — BM25 retrieval çekirdeği.
  *
- * Görev 2: sorgu → en iyi 5 parça.
+ * Sorgu → en iyi 5 parça.
  *
  * Kararlar:
  *  - Chunking: başlık bazlı. Notlar zaten ders ders ayrıldığı için markdown başlığı (#/##/###)

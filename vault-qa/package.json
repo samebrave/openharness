@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Aşama 2: vault üstünde kaynak gösteren Q&A ajanı",
+  "description": "vault üstünde kaynak gösteren Q&A ajanı",
   "scripts": {
     "naif": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/naif.ts",
     "retrieval": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/retrieve-run.ts",

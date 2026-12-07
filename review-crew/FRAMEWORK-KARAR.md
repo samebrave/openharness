@@ -1,6 +1,6 @@
-# Framework karar notu — LangGraph / CrewAI gerekli mi? (aşama 4, görev 7)
+# Framework karar notu — LangGraph / CrewAI gerekli mi?
 
-**Karar: Şimdilik hayır. review-crew kendi döngüsüyle kalıyor; framework aşama 6'da tekrar değerlendirilecek.**
+**Karar: Şimdilik hayır. review-crew kendi döngüsüyle kalıyor; framework ihtiyaç büyürse tekrar değerlendirilecek.**
 
 ## Kendi döngümüz şu an neyi yapıyor
 
@@ -9,7 +9,7 @@
 - Devir sözleşmesi: zod şemalarıyla zorlanan `Subtask`/`Result` (`contract.ts`)
 - Sentez: kod okumayan sentezci + programatik tekrar eleme (`synthesize.ts`)
 
-Bunların hepsi ~200 satır, sıfır bağımlılık (zod hariç). Brief'in demo'su (3 kusur → 3 uzman → sıralı rapor) uçtan uca çalışıyor; yakalama 5/5, yanlış pozitif 0.
+Bunların hepsi ~200 satır, sıfır bağımlılık (zod hariç). Demo (3 kusur → 3 uzman → sıralı rapor) uçtan uca çalışıyor; yakalama 5/5, yanlış pozitif 0.
 
 ## Framework ne kazandırırdı
 
@@ -22,4 +22,4 @@ Bunların hepsi ~200 satır, sıfır bağımlılık (zod hariç). Brief'in demo'
 2. Koşumlar uzun yaşarsa (checkpoint/resume, insan onay adımı)
 3. Birden çok proje aynı orkestratörü paylaşmaya başlarsa
 
-Bu üçü aşama 6'nın (capstone) kapsamında olabilir. O zamana kadar ek bağımlılık, soyutlama sızıntısı ve hata ayıklama yüzeyi eklemek zarar.
+Bu üçü mevcut kapsamda gerekmez. O zamana kadar ek bağımlılık, soyutlama sızıntısı ve hata ayıklama yüzeyi eklemek zarar.

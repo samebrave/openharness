@@ -1,13 +1,11 @@
 /**
- * context.ts — SPINE (ajan yazdı, kullanıcı finalde inceleyecek; WORKFLOW 5. adım).
- *
- * Görev 5: sabit token bütçesi içinde bağlam kurma.
+ * context.ts — sabit token bütçesi içinde bağlam kurma.
  *
  * Kararlar:
  *  - Token tahmini tokenizer'sız: ceil(karakter / 4). Türkçe metinde gerçek değer ~3.5-4.5
  *    arasında; tahmin bütçe sınırını AŞMAMAK için muhafazakâr tutulmalı — /4 kullanılır ve
  *    gerçek kullanım API usage'ından izlenir. Ayrı bağımlılık (tiktoken) istenmedi.
- *  - Aşınca atma sırası (bu aşamanın tek tasarım kararı):
+ *  - Aşınca atma sırası (bu modülün tek tasarım kararı):
  *      1. En eski sohbet geçmişi mesajı (user/assistant, sırayla)
  *      2. En düşük skorlu parçanın GÖVDESİ — kimlik satırı kalır:
  *         citation doğrulaması hâlâ çalışır, iddia artık desteklenmez ama kaybolmaz.

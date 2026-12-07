@@ -1,5 +1,5 @@
 /**
- * budget.ts — bütçe sınırı (aşama 6, görev 9).
+ * budget.ts — bütçe sınırı.
  * Çalıştırma başına üst sınır; aşılırsa harca false döner (çağıran durur).
  * Fiyatlar: parametre yoksa PRICE_* env'den (scan-run --env-file ile yükler).
  */

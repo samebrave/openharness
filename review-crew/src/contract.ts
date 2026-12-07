@@ -1,5 +1,5 @@
 /**
- * contract.ts — devir sözleşmesi (aşama 4, görev 1).
+ * contract.ts — devir sözleşmesi.
  *
  * Orkestratör ile uzman inceleyiciler arasındaki tek veri sözleşmesi:
  *   Subtask  → orkestratörün uzmana verdiği iş (rol, kapsam, bütçe).

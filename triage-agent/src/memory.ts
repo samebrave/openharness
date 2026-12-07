@@ -1,5 +1,5 @@
 /**
- * memory.ts — kalıcı hafıza (aşama 6, görev 3).
+ * memory.ts — kalıcı hafıza.
  * Görülen kayıtlar içerik hash'iyle saklanır; aynı içerik ikinci kez işlenmez.
  * Açılan bulgular ve kararlar kayıtlı: ikinci çalıştırma 0 yeni bulgu üretir.
  */

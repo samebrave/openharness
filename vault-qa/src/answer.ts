@@ -1,7 +1,5 @@
 /**
- * answer.ts — SPINE (ajan yazdı, kullanıcı finalde inceleyecek; WORKFLOW 5. adım).
- *
- * Görev 3: citation zorunluluğu.
+ * answer.ts — citation zorunluluğu.
  *
  * Kararlar:
  *  - Etiket modelin işi olmaktan çıkıp kodun işi olur: cevaptaki her `[dosya > başlık]`
