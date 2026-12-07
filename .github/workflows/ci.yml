@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      # CI'da vault yok: eval smoke retrieval görevleri gerçek vault ister.
-      # VAULT_DIR override'ı loopkit/src/vault.ts'ten okunur.
+      # CI'da gerçek vault yok: eval smoke, repodaki vault-fixture üzerinde koşar.
       VAULT_DIR: ${{ github.workspace }}/vault-fixture
+      OPENROUTER_MODEL: openai/gpt-oss-20b
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
