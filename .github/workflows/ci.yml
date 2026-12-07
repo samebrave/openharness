@@ -41,7 +41,7 @@ jobs:
         run: cd evalset && npm run eval -- --smoke
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      - name: Headless ajan örneği (tek komut: görev → JSON sonuç + maliyet)
+      - name: "Headless ajan örneği: görev → JSON sonuç + maliyet"
         run: lab-harness/headless.sh "src/env.ts dosyasını oku ve CONFIG alanlarının adlarını tek satırda listele"
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
