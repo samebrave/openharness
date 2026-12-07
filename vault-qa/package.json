@@ -11,9 +11,12 @@
     "score": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/score.ts",
     "traps": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/trap-run.ts",
     "chat": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/chat-run.ts",
-    "embed": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/embed-experiment.ts"
+    "embed": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/embed-experiment.ts",
+    "test": "../loopkit/node_modules/.bin/tsx --test src/*.test.ts"
   },
   "devDependencies": {
-    "tsx": "^4.19.2"
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.2",
+    "typescript": "^7.0.2"
   }
 }

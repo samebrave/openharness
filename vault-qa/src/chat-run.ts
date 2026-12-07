@@ -10,11 +10,13 @@
 import { appendFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadConfig } from '../../loopkit/src/env.ts';
+import { estimateUsd } from '../../loopkit/src/log.ts';
 import { chat } from '../../loopkit/src/provider.ts';
+import type { ToolCall } from '../../loopkit/src/types.ts';
 import { buildIndex, search } from './retrieval.ts';
 import { fitToBudget, type ContextPart } from './context.ts';
 
-const VAULT_DIR = '/Users/sam/AI-Workspace/from anthropic';
+import { VAULT_DIR } from '../../loopkit/src/vault.ts';
 const LOG_DIR = path.resolve('logs');
 const TOP_K = 5;
 const BUDGET_TOKENS = 4000;
@@ -67,14 +69,17 @@ async function main(): Promise<void> {
     }
     evictions += fitted.dropped.length;
 
-    const messages = fitted.parts.map((p) => ({ role: p.role, content: p.content }));
+    const messages = fitted.parts.map((p) =>
+      p.role === 'system'
+        ? { role: 'system' as const, content: p.content }
+        : p.role === 'user'
+          ? { role: 'user' as const, content: p.content }
+          : { role: 'assistant' as const, content: p.content, toolCalls: [] as ToolCall[] },
+    );
     const response = await chat({ messages, tools: [] }, config);
     totalInput += response.usage.inputTokens;
     totalOutput += response.usage.outputTokens;
-    totalUsd += Number(
-      ((response.usage.inputTokens / 1e6) * Number(process.env.PRICE_IN_PER_M ?? 0) +
-        (response.usage.outputTokens / 1e6) * Number(process.env.PRICE_OUT_PER_M ?? 0)).toFixed(6),
-    );
+    totalUsd += estimateUsd(response.usage.inputTokens, response.usage.outputTokens);
 
     history.push({ role: 'user', kind: 'history', content: `SORU: ${item.q}` });
     history.push({ role: 'assistant', kind: 'history', content: response.text });

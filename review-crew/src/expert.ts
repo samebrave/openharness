@@ -6,9 +6,10 @@
  * şema dışıysa hata fırlatır (sessiz kabul yok).
  */
 import { chat } from '../../loopkit/src/provider.ts';
-import type { Config } from '../../loopkit/src/types.ts';
+import type { Config } from '../../loopkit/src/env.ts';
 import type { Finding, Result } from './contract.ts';
 import { validateResult } from './contract.ts';
+import { metindenJson } from '../../loopkit/src/extract.ts';
 
 export type UzmanIstegi = {
   subtaskId: string;
@@ -80,12 +81,6 @@ function parseGuven(metin: string): number {
 
 /** Model metninden bulgular dizisini çıkarır; şema dışıysa boş liste (zod zaten doğrular). */
 function parseBulgular(metin: string): Finding[] {
-  const eslesme = metin.match(/\{[\s\S]*\}/);
-  if (!eslesme) return [];
-  try {
-    const cozumlu = JSON.parse(eslesme[0]) as { bulgular?: Finding[] };
-    return Array.isArray(cozumlu.bulgular) ? cozumlu.bulgular : [];
-  } catch {
-    return [];
-  }
+  const cozumlu = metindenJson<{ bulgular?: Finding[] }>(metin);
+  return Array.isArray(cozumlu?.bulgular) ? cozumlu.bulgular : [];
 }

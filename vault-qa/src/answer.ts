@@ -16,6 +16,7 @@
 
 import type { ChatResponse, Message } from '../../loopkit/src/types.ts';
 import type { Chunk } from './retrieval.ts';
+import { extractCitations } from './citation.ts';
 
 export type CitationCheck = {
   citations: string[];
@@ -52,7 +53,7 @@ function canonicalizeTags(text: string): string {
 
 /** Cevaptaki [dosya > başlık] etiketlerini retrieval parça kimliklerine karşı doğrular. */
 export function validateCitations(answer: string, allowed: Chunk[]): CitationCheck {
-  const citations = [...canonicalizeTags(answer).matchAll(/\[([^\]\[]+)>([^\]\[]*)\]/g)].map((m) => m[0]);
+  const citations = extractCitations(canonicalizeTags(answer));
   if (citations.length === 0) return { citations, invalid: [], valid: false };
 
   const invalid = citations.filter((cite) => {

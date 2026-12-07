@@ -6,20 +6,40 @@
  * sentezciye işaretlettirilir, çıktı önem sırasına dizilir.
  */
 import { chat } from '../../loopkit/src/provider.ts';
-import type { Config } from '../../loopkit/src/types.ts';
+import type { Config } from '../../loopkit/src/env.ts';
 import type { Result } from './contract.ts';
 
-/** Aynı dosya+satır tekrarlarını ele; önem en yüksek olanı (ilk gelen) tut. */
+/**
+ * Aynı dosya+satır tekrarlarını tek maddeye indir; aynı yerde FARKLI yargı
+ * varsa sessizce düşürme — maddeye çelişki etiketi ekle (brief: çelişkiyi işaretle).
+ */
 export function tekrarEle(sonuclar: Result[]): Result[] {
-  const gorulen = new Set<string>();
+  const ilkBulgu = new Map<string, { bulgu: Result['bulgular'][number]; roller: Set<string> }>();
+  for (const s of sonuclar) {
+    for (const b of s.bulgular) {
+      const anahtar = `${b.dosya}:${b.satir}`;
+      const mevcut = ilkBulgu.get(anahtar);
+      if (!mevcut) {
+        ilkBulgu.set(anahtar, { bulgu: b, roller: new Set([s.rol]) });
+      } else {
+        mevcut.roller.add(s.rol);
+        if (b.baslik !== mevcut.bulgu.baslik && !mevcut.bulgu.aciklama.includes('çelişki:')) {
+          mevcut.bulgu = {
+            ...mevcut.bulgu,
+            aciklama: `${mevcut.bulgu.aciklama} [çelişki: ${s.rol} uzmanı farklı değerlendiriyor: "${b.baslik}"]`,
+          };
+        }
+      }
+    }
+  }
   return sonuclar.map((s) => ({
     ...s,
-    bulgular: s.bulgular.filter((b) => {
-      const anahtar = `${b.dosya}:${b.satir}`;
-      if (gorulen.has(anahtar)) return false;
-      gorulen.add(anahtar);
-      return true;
-    }),
+    bulgular: s.bulgular
+      .map((b) => {
+        const girdi = ilkBulgu.get(`${b.dosya}:${b.satir}`);
+        return girdi && girdi.bulgu === b ? girdi.bulgu : null;
+      })
+      .filter((b): b is Result['bulgular'][number] => b !== null),
   }));
 }
 

@@ -129,7 +129,18 @@ function checkArgv(argv: string[]): { argv: string[] } | { error: string } {
 
 // ---------------------------------------------------------------- araç gövdeleri
 
+const HASSAS_DOSYA = /(^|\/)\.env(\..*)?$/;
+
 async function readFileTool(args: z.infer<typeof readFileArgs>): Promise<ToolResult> {
+  if (!insideCwd(args.path)) {
+    return { ok: false, error: `okuma reddedildi: yol çalışma dizini dışında (${args.path})` };
+  }
+  if (HASSAS_DOSYA.test(args.path)) {
+    return { ok: false, error: `okuma reddedildi: hassas dosya (${args.path})` };
+  }
+  if (!insideCwd(args.path)) {
+    return { ok: false, error: `okuma reddedildi: yol çalışma dizini dışında (${args.path})` };
+  }
   const content = await readFile(path.resolve(getCwd(), args.path), 'utf8');
   if (content.length > READ_LIMIT_BYTES) {
     return {
@@ -141,6 +152,9 @@ async function readFileTool(args: z.infer<typeof readFileArgs>): Promise<ToolRes
 }
 
 async function writeFileTool(args: z.infer<typeof writeFileArgs>): Promise<ToolResult> {
+  if (HASSAS_DOSYA.test(args.path)) {
+    return { ok: false, error: `yazma reddedildi: hassas dosya (${args.path})` };
+  }
   if (!insideCwd(args.path)) {
     return { ok: false, error: `yazma reddedildi: yol çalışma dizini dışında (${args.path})` };
   }
@@ -151,6 +165,9 @@ async function writeFileTool(args: z.infer<typeof writeFileArgs>): Promise<ToolR
 }
 
 async function listDirTool(args: z.infer<typeof listDirArgs>): Promise<ToolResult> {
+  if (!insideCwd(args.path)) {
+    return { ok: false, error: `listeleme reddedildi: yol çalışma dizini dışında (${args.path})` };
+  }
   const entries = await readdir(path.resolve(getCwd(), args.path), { withFileTypes: true });
   const lines = entries
     .map((entry) => (entry.isDirectory() ? `${entry.name}/` : entry.name))

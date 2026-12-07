@@ -7,5 +7,9 @@
   "scripts": {
     "test": "../loopkit/node_modules/.bin/tsx --test src/triage.test.ts",
     "scan": "../loopkit/node_modules/.bin/tsx --env-file-if-exists=../loopkit/.env src/scan-run.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }

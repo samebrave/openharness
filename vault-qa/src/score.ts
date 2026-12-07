@@ -14,7 +14,7 @@ import { readFile } from 'node:fs/promises';
 import { buildIndex, search } from './retrieval.ts';
 import { validateCitations } from './answer.ts';
 
-const VAULT_DIR = '/Users/sam/AI-Workspace/from anthropic';
+import { VAULT_DIR } from '../../loopkit/src/vault.ts';
 
 type Label = { index: number; relevantFiles: string[] };
 

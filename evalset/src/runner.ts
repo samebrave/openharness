@@ -15,6 +15,8 @@
 import { appendFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadConfig, type Config } from '../../loopkit/src/env.ts';
+import { estimateUsd } from '../../loopkit/src/log.ts';
+import { VAULT_DIR } from '../../loopkit/src/vault.ts';
 import { chat } from '../../loopkit/src/provider.ts';
 import { runTask } from '../../loopkit/src/loop.ts';
 import { buildIndex, search } from '../../vault-qa/src/retrieval.ts';
@@ -80,7 +82,7 @@ async function main(): Promise<void> {
   const agentConfig = loadConfig();
   const judgeConfig: Config = { ...agentConfig, model: JUDGE_MODEL };
   const vaultIndex = mode === 'full' || tasks.some((t) => t.target === 'vault-qa')
-    ? await buildIndex('/Users/sam/AI-Workspace/from anthropic')
+    ? await buildIndex(VAULT_DIR)
     : null;
 
   await mkdir(OUT_DIR, { recursive: true });
@@ -128,7 +130,7 @@ async function main(): Promise<void> {
         );
         answer = result.text;
         citations = result.check.citations;
-        usd = result.usage.inputTokens / 1e6 * 0.03 + result.usage.outputTokens / 1e6 * 0.13;
+        usd = estimateUsd(result.usage.inputTokens, result.usage.outputTokens);
         turns = 1 + result.retries;
       }
     } catch (error) {

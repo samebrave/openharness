@@ -26,4 +26,8 @@ export class Butce {
   get harcananUsd(): number {
     return this.harcanan;
   }
+
+  get kalanUsd(): number {
+    return this.ustSinirUsd - this.harcanan;
+  }
 }

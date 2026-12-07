@@ -1,5 +1,4 @@
-# Görev 6 — doğrulama kapısı: tip + test + eval smoke + gate. Üçü geçmezse PR açılmaz.
-# Not: eval smoke gerçek model çağrısı yapar; OPENROUTER_API_KEY repo secret'ı olmalı.
+# Doğrulama kapısı: tip (5 proje) + test + eval smoke + gate. Üçü geçmezse PR açılmaz.
 name: dogrulama-kapisi
 
 on:
@@ -11,17 +10,33 @@ jobs:
   kapi:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # CI'da vault yok: eval smoke retrieval görevleri gerçek vault ister.
+      # VAULT_DIR override'ı loopkit/src/vault.ts'ten okunur; CI fixture'ı aşama 6+ işi.
+      VAULT_DIR: ${{ github.workspace }}/vault-fixture
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Tip kontrolü (loopkit)
-        run: cd loopkit && npx tsc --noEmit
-      - name: Testler (loopkit)
-        run: cd loopkit && npm test
-      - name: Testler (vault-qa)
-        run: cd vault-qa && npm test
+      - name: Bağımlılıklar
+        run: |
+          cd loopkit && npm ci --silent
+          cd ../vault-qa && npm install --silent
+          cd ../evalset && npm install --silent
+          cd ../review-crew && npm install --silent
+          cd ../triage-agent && npm install --silent
+      - name: Tip kontrolü (5 proje)
+        run: |
+          for p in loopkit vault-qa evalset review-crew triage-agent; do
+            (cd $p && ./node_modules/.bin/tsc --noEmit)
+          done
+      - name: Testler (loopkit + vault-qa + review-crew + triage-agent)
+        run: |
+          (cd loopkit && npm test)
+          (cd vault-qa && npm test)
+          (cd review-crew && npm test)
+          (cd triage-agent && npm test)
       - name: Eval smoke (gerçek model çağrısı — OPENROUTER_API_KEY secret'ı gerekir)
         run: cd evalset && npm run eval -- --smoke
         env:

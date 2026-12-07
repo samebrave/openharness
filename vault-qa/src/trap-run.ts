@@ -16,7 +16,7 @@ import { chat } from '../../loopkit/src/provider.ts';
 import { buildIndex, search } from './retrieval.ts';
 import { answerWithCitations, isInsufficient } from './answer.ts';
 
-const VAULT_DIR = '/Users/sam/AI-Workspace/from anthropic';
+import { VAULT_DIR } from '../../loopkit/src/vault.ts';
 const LOG_DIR = path.resolve('logs');
 const TOP_K = 5;
 

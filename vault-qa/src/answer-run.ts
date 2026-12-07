@@ -9,11 +9,12 @@
 import { appendFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadConfig } from '../../loopkit/src/env.ts';
+import { estimateUsd } from '../../loopkit/src/log.ts';
 import { chat } from '../../loopkit/src/provider.ts';
 import { buildIndex, search } from './retrieval.ts';
 import { answerWithCitations } from './answer.ts';
 
-const VAULT_DIR = '/Users/sam/AI-Workspace/from anthropic';
+import { VAULT_DIR } from '../../loopkit/src/vault.ts';
 const LOG_DIR = path.resolve('logs');
 const TOP_K = 5;
 
@@ -63,8 +64,7 @@ async function main(): Promise<void> {
     totalInput += result.usage.inputTokens;
     totalOutput += result.usage.outputTokens;
     totalUsd += Number(
-      ((result.usage.inputTokens / 1e6) * Number(process.env.PRICE_IN_PER_M ?? 0) +
-        (result.usage.outputTokens / 1e6) * Number(process.env.PRICE_OUT_PER_M ?? 0)).toFixed(6),
+      estimateUsd(result.usage.inputTokens, result.usage.outputTokens).toFixed(6),
     );
 
     console.error(`[${index + 1}/${questions.length}] etiket:${result.check.citations.length} geçersiz:${result.check.invalid.length} · düzeltme:${result.retries} · ${saysInsufficient ? 'yetersiz bağlam' : 'cevap'} · ${Date.now() - started}ms`);

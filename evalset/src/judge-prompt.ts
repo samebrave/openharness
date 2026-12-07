@@ -28,6 +28,8 @@ SADECE şu JSON'u döndür, başka hiçbir metin yazma:
 
 Puanlama: 9-10 görev tam ve temiz; 7-8 küçük eksilerle tamam; 4-6 önemli eksik/uydurma; 0-3 görev başarısız.`;
 
+import { metindenJson } from '../../loopkit/src/extract.ts';
+
 export type JudgeVerdict = { score: number; gerekce: string; eksikler: string[] };
 
 export function buildJudgeUserPrompt(task: string, answer: string): string {
@@ -36,19 +38,14 @@ export function buildJudgeUserPrompt(task: string, answer: string): string {
 
 /** Judge çıktısını şemaya çevirir; şema dışıysa null (judge hatası — retry edilir). */
 export function parseVerdict(raw: string): JudgeVerdict | null {
-  const match = raw.match(/\{[\s\S]*\}/);
-  if (!match) return null;
-  try {
-    const parsed = JSON.parse(match[0]) as { score?: unknown; gerekce?: unknown; eksikler?: unknown };
-    if (typeof parsed.score !== 'number' || typeof parsed.gerekce !== 'string') return null;
-    return {
-      score: Math.max(0, Math.min(10, Math.round(parsed.score))),
-      gerekce: parsed.gerekce,
-      eksikler: Array.isArray(parsed.eksikler) ? parsed.eksikler.map(String) : [],
-    };
-  } catch {
-    return null;
-  }
+  const parsed = metindenJson<{ score?: unknown; gerekce?: unknown; eksikler?: unknown }>(raw);
+  if (!parsed) return null;
+  if (typeof parsed.score !== 'number' || typeof parsed.gerekce !== 'string') return null;
+  return {
+    score: Math.max(0, Math.min(10, Math.round(parsed.score))),
+    gerekce: parsed.gerekce,
+    eksikler: Array.isArray(parsed.eksikler) ? parsed.eksikler.map(String) : [],
+  };
 }
 
 /** Judge puanı ≥ 7 = pass (rubric: 7+ "küçük eksilerle tamam"). */

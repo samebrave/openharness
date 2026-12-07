@@ -11,10 +11,12 @@
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadConfig } from '../../loopkit/src/env.ts';
+import { estimateUsd } from '../../loopkit/src/log.ts';
 import { chat } from '../../loopkit/src/provider.ts';
 import { buildIndex, search, type Chunk } from './retrieval.ts';
+import { extractCitations } from './citation.ts';
 
-const VAULT_DIR = '/Users/sam/AI-Workspace/from anthropic';
+import { VAULT_DIR } from '../../loopkit/src/vault.ts';
 const LOG_DIR = path.resolve('logs');
 const TOP_K = 5;
 
@@ -63,17 +65,14 @@ async function main(): Promise<void> {
       config,
     );
 
-    const citations = [...response.text.matchAll(/\[([^\]\[]+)>([^\]\[]*)\]/g)].map((m) => m[0]);
+    const citations = extractCitations(response.text);
     const noCitation = citations.length === 0;
     const saysInsufficient = response.text.includes('yetersiz bağlam');
     if (noCitation) uncited += 1;
     if (saysInsufficient) insufficient += 1;
     totalInput += response.usage.inputTokens;
     totalOutput += response.usage.outputTokens;
-    totalUsd += Number(
-      ((response.usage.inputTokens / 1e6) * Number(process.env.PRICE_IN_PER_M ?? 0) +
-        (response.usage.outputTokens / 1e6) * Number(process.env.PRICE_OUT_PER_M ?? 0)).toFixed(6),
-    );
+    totalUsd += estimateUsd(response.usage.inputTokens, response.usage.outputTokens);
 
     lines.push(`## ${index + 1}. ${question.q}\n- ders: ${question.course} · parçalar: ${top.map((c) => c.id).join(' | ')}\n\n${response.text}\n`);
     await appendFile(

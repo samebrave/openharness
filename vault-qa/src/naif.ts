@@ -17,9 +17,11 @@
 import { readFile, readdir, appendFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { loadConfig } from '../../loopkit/src/env.ts';
+import { estimateUsd } from '../../loopkit/src/log.ts';
 import { chat } from '../../loopkit/src/provider.ts';
+import { extractCitations } from './citation.ts';
 
-const VAULT_DIR = '/Users/sam/AI-Workspace/from anthropic';
+import { VAULT_DIR } from '../../loopkit/src/vault.ts';
 const LOG_DIR = path.resolve('logs');
 
 type Question = { q: string; course: string };
@@ -37,11 +39,6 @@ async function readCourse(course: string): Promise<string> {
     parts.push(`===== NOT: ${course} > ${entry.name.replace(/\.md$/, '')} =====\n${content}`);
   }
   return parts.join('\n\n');
-}
-
-/** Etiketleri cevap metninden çıkar: [bir şey > bir şey] deseni. */
-function extractCitations(answer: string): string[] {
-  return [...answer.matchAll(/\[([^\]\[]+)>([^\]\[]*)\]/g)].map((m) => m[0]);
 }
 
 async function main(): Promise<void> {
@@ -77,10 +74,7 @@ async function main(): Promise<void> {
     if (saysInsufficient) insufficient += 1;
     totalInput += response.usage.inputTokens;
     totalOutput += response.usage.outputTokens;
-    totalUsd += Number(
-      ((response.usage.inputTokens / 1e6) * Number(process.env.PRICE_IN_PER_M ?? 0) +
-        (response.usage.outputTokens / 1e6) * Number(process.env.PRICE_OUT_PER_M ?? 0)).toFixed(6),
-    );
+    totalUsd += estimateUsd(response.usage.inputTokens, response.usage.outputTokens);
 
     await appendFile(
       path.join(LOG_DIR, 'naif.jsonl'),

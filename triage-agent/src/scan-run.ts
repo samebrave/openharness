@@ -12,9 +12,9 @@ import { hashEt, yukle as hafizaYukle, kaydet, yeniKayitlar, isle } from './memo
 import { dogrula, type Hipotez } from './verify.ts';
 import { raporYaz } from './gate.ts';
 import { chat } from '../../loopkit/src/provider.ts';
-import type { Config } from '../../loopkit/src/types.ts';
+import type { Config } from '../../loopkit/src/env.ts';
 
-const VAULT_KOK = '/Users/sam/AI-Workspace/from anthropic';
+import { VAULT_DIR as VAULT_KOK } from '../../loopkit/src/vault.ts';
 const HAFIZA_YOL = new URL('../data/memory.json', import.meta.url).pathname;
 const RAPOR_YOL = new URL('../reports/rapor.md', import.meta.url).pathname;
 const KOSUM_LOG = new URL('../logs/kosum.jsonl', import.meta.url).pathname;
@@ -81,10 +81,29 @@ async function main(): Promise<void> {
   const hafiza = hafizaYukle(HAFIZA_YOL);
   hafiza.toplamCalistirma += 1;
 
+  // Görev 9: günlük üst sınır — bugünkü koşumların toplam harcaması tavanı aştıysa koşma.
+  const bugun = new Date().toISOString().slice(0, 10);
+  const gunlukHarcama = existsSync(KOSUM_LOG)
+    ? readFileSync(KOSUM_LOG, 'utf8')
+        .split('\n')
+        .filter(Boolean)
+        .map((l) => JSON.parse(l) as { damga: string; butceUsd: number })
+        .filter((k) => k.damga.startsWith(bugun))
+        .reduce((t, k) => t + k.butceUsd, 0)
+    : 0;
+  const gunlukTavan = Number(process.env.DAILY_MAX_USD ?? 0.05);
+  if (gunlukHarcama >= gunlukTavan) {
+    throw new Error(`günlük bütçe tükendi ($${gunlukHarcama.toFixed(4)} / $${gunlukTavan}) — bugün koşum atlandı`);
+  }
+
   const adaylar = vaultTara();
   const { yeni } = yeniKayitlar(hafiza, adaylar);
   const secili = yeni.slice(0, 25); // tek koşumda en fazla 25 not
 
+  // Görev 9: bütçe ön kontrolü — kalan yoksa çağrı hiç atılmaz.
+  if (secili.length && butce.kalanUsd <= 0) {
+    throw new Error(`bütçe tükendi ($${butce.harcananUsd.toFixed(4)}) — model çağrısı atılmadı`);
+  }
   const hipotezler = secili.length
     ? await bulguHipotezleri(secili.map((n) => ({ yol: n.yol, anaHat: anaHat(n.icerik) })), config, butce)
     : [];
@@ -103,7 +122,14 @@ async function main(): Promise<void> {
   ].join('\n');
   const yazilanYol = raporYaz('triage-agent/reports/rapor.md', raporIcerik);
 
-  secili.forEach((n) => isle(hafiza, n.hash, gecerli.map((g) => g.hipotez.dosya)));
+  // Nota-özel karar kaydı (e2e bulgusu: global liste her kayda kopyalanıyordu)
+  secili.forEach((n) =>
+    isle(
+      hafiza,
+      n.hash,
+      gecerli.filter((g) => g.hipotez.dosya === n.yol).map((g) => g.hipotez.dosya),
+    ),
+  );
   kaydet(HAFIZA_YOL, hafiza);
 
   mkdirSync(new URL('../logs', import.meta.url).pathname, { recursive: true });
@@ -117,6 +143,7 @@ async function main(): Promise<void> {
     dogrulanan: gecerli.length,
     reddedilen: dogrulanmis.length - gecerli.length,
     butceUsd: Number(butce.harcananUsd.toFixed(6)),
+    gunlukUsd: Number((gunlukHarcama + butce.harcananUsd).toFixed(6)),
   };
   appendFileSync(KOSUM_LOG, JSON.stringify(kosumOzeti) + '\n');
 

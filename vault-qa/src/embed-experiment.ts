@@ -16,7 +16,7 @@ import path from 'node:path';
 import { buildIndex, type Chunk } from './retrieval.ts';
 import { LABELS } from './score.ts';
 
-const VAULT_DIR = '/Users/sam/AI-Workspace/from anthropic';
+import { VAULT_DIR } from '../../loopkit/src/vault.ts';
 const EMBED_URL = 'http://127.0.0.1:11434/v1/embeddings';
 const EMBED_MODEL = 'nomic-embed-text';
 const CACHE = path.resolve('logs/embeddings.json');

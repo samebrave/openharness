@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { chat } from '../../loopkit/src/provider.ts';
 import { loadConfig } from '../../loopkit/src/env.ts';
 import { JUDGE_MODEL, JUDGE_SYSTEM_PROMPT, buildJudgeUserPrompt, parseVerdict } from '../../evalset/src/judge-prompt.ts';
-import type { Config } from '../../loopkit/src/types.ts';
+import type { Config } from '../../loopkit/src/env.ts';
 
 const PICK = [1, 2, 5, 8, 10, 11, 13, 16, 18, 19];
 const raw = readFileSync('../vault-qa/logs/answer.jsonl', 'utf8')

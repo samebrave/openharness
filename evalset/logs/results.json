@@ -1,6 +1,6 @@
 {
-  "mode": "full",
-  "stamp": "2026-12-06T14-57",
+  "mode": "smoke",
+  "stamp": "2026-12-06T19-57",
   "agentModel": "openai/gpt-oss-20b",
   "results": [
     {
@@ -10,8 +10,8 @@
       "pass": true,
       "detail": "tüm beklenen kelimeler var (2)",
       "turns": 2,
-      "usd": 0.00006027999999999999,
-      "ms": 3637
+      "usd": 0.00005928,
+      "ms": 2829
     },
     {
       "id": "e02",
@@ -20,8 +20,8 @@
       "pass": true,
       "detail": "dosya var ve 'merhaba' içeriyor",
       "turns": 4,
-      "usd": 0.00012787,
-      "ms": 4643
+      "usd": 0.00011655,
+      "ms": 4632
     },
     {
       "id": "e03",
@@ -30,8 +30,8 @@
       "pass": false,
       "detail": "eksik kelimeler: Delegation, Description, Discernment, Diligence",
       "turns": 1,
-      "usd": 0.00006642,
-      "ms": 3149
+      "usd": 0.00010971,
+      "ms": 7480
     },
     {
       "id": "e04",
@@ -40,8 +40,8 @@
       "pass": true,
       "detail": "tüm beklenen kelimeler var (2)",
       "turns": 1,
-      "usd": 0.00011116,
-      "ms": 5468
+      "usd": 0.00010622,
+      "ms": 6413
     },
     {
       "id": "e05",
@@ -50,8 +50,8 @@
       "pass": true,
       "detail": "1 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.00008594000000000001,
-      "ms": 4558
+      "usd": 0.00006358,
+      "ms": 3816
     },
     {
       "id": "e06",
@@ -59,19 +59,19 @@
       "task": "src/tools.ts dosyasında hangi araç adları geçiyor, listele",
       "pass": true,
       "detail": "tüm beklenen kelimeler var (4)",
-      "turns": 2,
-      "usd": 0.00013948,
-      "ms": 3712
+      "turns": 3,
+      "usd": 0.00015929,
+      "ms": 4618
     },
     {
       "id": "e07",
       "level": "kolay",
       "task": "Skill'ler nasıl paylaşılır?",
       "pass": true,
-      "detail": "7 etiket ≥ 1",
+      "detail": "8 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.00013609,
-      "ms": 7097
+      "usd": 0.00016456,
+      "ms": 6610
     },
     {
       "id": "e08",
@@ -80,138 +80,14 @@
       "pass": true,
       "detail": "1 etiket ≥ 1",
       "turns": 1,
-      "usd": 0.0000784,
-      "ms": 5783
-    },
-    {
-      "id": "m01",
-      "level": "orta",
-      "task": "src klasöründeki her TypeScript dosyasının adını ve satır sayısını tablo halinde raporla",
-      "pass": true,
-      "detail": "tüm beklenen kelimeler var (3)",
-      "turns": 3,
-      "usd": 0.00011684,
-      "ms": 5918
-    },
-    {
-      "id": "m02",
-      "level": "orta",
-      "task": "ornek/sayilar klasöründe 1.md, 2.md, 3.md dosyalarını oluştur; içlerine sırayla bir, iki, üç yaz",
-      "pass": true,
-      "detail": "dosya var ve 'iki' içeriyor",
-      "turns": 7,
-      "usd": 0.00023648999999999995,
-      "ms": 10374
-    },
-    {
-      "id": "m03",
-      "level": "orta",
-      "task": "package.json'daki devDependencies'i tabloya çevir",
-      "pass": true,
-      "detail": "tüm beklenen kelimeler var (3)",
-      "turns": 3,
-      "usd": 0.00012429999999999999,
-      "ms": 5377
-    },
-    {
-      "id": "m04",
-      "level": "orta",
-      "task": "ornek klasöründe bozuk bir JSON dosyası var; bul ve düzelt",
-      "pass": true,
-      "detail": "geçerli JSON",
-      "turns": 5,
-      "usd": 0.00017517,
-      "ms": 7259
-    },
-    {
-      "id": "m05",
-      "level": "orta",
-      "task": "Subagent'ı notlara göre tanımla ve hangi notlardan aldığını göster",
-      "pass": true,
-      "detail": "3 etiket ≥ 1",
-      "turns": 1,
-      "usd": 0.00013727,
-      "ms": 5903
-    },
-    {
-      "id": "m06",
-      "level": "orta",
-      "task": "Claude platformunda model aileleri ve kullanım alanları nelerdir?",
-      "pass": true,
-      "detail": "1 etiket ≥ 1",
-      "turns": 1,
-      "usd": 0.00011929999999999999,
-      "ms": 5004
-    },
-    {
-      "id": "m07",
-      "level": "orta",
-      "task": "ornek klasörüne deneme/ klasörü aç, içine deneme.md yaz; içeriğinde bugünün tarihi olsun",
-      "pass": true,
-      "detail": "dosya var",
-      "turns": 4,
-      "usd": 0.00013979,
-      "ms": 7643
-    },
-    {
-      "id": "m08",
-      "level": "orta",
-      "task": "Üretken AI'nın çıktısı neden her seferinde farklı olabilir? Notlarda nasıl açıklanıyor?",
-      "pass": true,
-      "detail": "2 etiket ≥ 1",
-      "turns": 1,
-      "usd": 0.00010709,
-      "ms": 4946
-    },
-    {
-      "id": "z01",
-      "level": "zor",
-      "task": "src klasöründe TODO geçen satırları bul; her biri için tek cümlelik çözüm önerisini ornek/rapor-todo.md dosyasına yaz",
-      "pass": true,
-      "detail": "dosya var ve 'TODO' içeriyor",
-      "turns": 12,
-      "usd": 0.00086344,
-      "ms": 50367
-    },
-    {
-      "id": "z02",
-      "level": "zor",
-      "task": "Model neyi hatırlar neyi unutur? Notlara göre açıkla.",
-      "pass": true,
-      "detail": "1 etiket ≥ 1",
-      "turns": 1,
-      "usd": 0.00016364,
-      "ms": 6882
-    },
-    {
-      "id": "z03",
-      "level": "zor",
-      "task": "src/loop.ts içindeki frenleri (limit mekanizmalarını) açıkla; her frenin nerede kontrol edildiğini söyle",
-      "pass": true,
-      "detail": "judge: 8/10 — Yanıt, src/loop.ts içindeki limit mekanizmalarını (maxTurns, maxUsdPerRun, usageMissing/fallback ve stopReason kontrolleri) bulunduğu kod noktalarını ve koşullarını açıklamış, bullet ve özet tablo ile düzenli bir format kullanmıştır; ancak usageMissing'ı ayrıca bir 'fren' olarak adlandırması ve bazı ifade biçimlilik konusunda küçük eksiklikler mevcut. | eksikler: Kesin 'final exited conditions' açıklaması; Kullanılabilir satır numaraları",
-      "turns": 3,
-      "usd": 0.00021574,
-      "judgeScore": 8,
-      "judgeGerekce": "Yanıt, src/loop.ts içindeki limit mekanizmalarını (maxTurns, maxUsdPerRun, usageMissing/fallback ve stopReason kontrolleri) bulunduğu kod noktalarını ve koşullarını açıklamış, bullet ve özet tablo ile düzenli bir format kullanmıştır; ancak usageMissing'ı ayrıca bir 'fren' olarak adlandırması ve bazı ifade biçimlilik konusunda küçük eksiklikler mevcut.",
-      "ms": 98440
-    },
-    {
-      "id": "z04",
-      "level": "zor",
-      "task": "Steerability nedir ve günlük AI kullanımında nasıl kullanılır? Notlardan örneklerle açıkla.",
-      "pass": false,
-      "detail": "judge: 5/10 — Tanım, geniş/somut talimat ayrımı ve kontrol noktası stratejileri düzenli bir başlık+tablo yapısıyla sunulmuş ve okunabilir; ancak cevabın yaklaşık yarısı (günlük kullanım tablosunun tamamı) 'yetersiz bağlam' olarak işaretlenmiş, yani notlardan örnek çıkarılamamış ve görevdeki 'notlardan örneklerle' şartı karşılanmamış. Steerability kavramı standart anlamıyla (ajan görev sırasında geri bildirim/konuşma ile yönlendirme, rota düzeltme) değil daha çok 'prompt spesifisitesi' olarak daraltılmış; günlük kullanım örnekleri tamamen Android/Kotlin geliştirme senaryosuna kilitlenmiş olup e-posta, metin yazımı, araştırma, özetleme gibi gerçekten günlük kullanım örnekleri yok. *[07 - Steerability > ...]* biçimindeki atıflar doğrulanamaz/yer tutucu görünmekte ve kapanış notu ('kaynaklar doğrudan alındı; aksi belirtilmedikçe yetersiz bağlam') kendi içinde çelişkilidir; ayrıca tabloda düzensiz boşluk/biçim kaçakları ve gereksiz kalınlık kullanımı var. | eksikler: Notlardan (kaynak) alınmış somut günlük kullanım örnekleri — tablo tamamen 'yetersiz bağlam' işaretli; Steerability'nin standart tanımı: ajanın görev ortasında geri bildirim/düzeltme ile yönlendirilebilmesi; Kod dışı günlük kullanım senaryoları (yazı yazma, özetleme, araştırma, e-posta vb.); Doğrulanabilir kaynak atıfları ve çelişkili kapanış notunun düzeltilmesi",
-      "turns": 2,
-      "usd": 0.0003122,
-      "judgeScore": 5,
-      "judgeGerekce": "Tanım, geniş/somut talimat ayrımı ve kontrol noktası stratejileri düzenli bir başlık+tablo yapısıyla sunulmuş ve okunabilir; ancak cevabın yaklaşık yarısı (günlük kullanım tablosunun tamamı) 'yetersiz bağlam' olarak işaretlenmiş, yani notlardan örnek çıkarılamamış ve görevdeki 'notlardan örneklerle' şartı karşılanmamış. Steerability kavramı standart anlamıyla (ajan görev sırasında geri bildirim/konuşma ile yönlendirme, rota düzeltme) değil daha çok 'prompt spesifisitesi' olarak daraltılmış; günlük kullanım örnekleri tamamen Android/Kotlin geliştirme senaryosuna kilitlenmiş olup e-posta, metin yazımı, araştırma, özetleme gibi gerçekten günlük kullanım örnekleri yok. *[07 - Steerability > ...]* biçimindeki atıflar doğrulanamaz/yer tutucu görünmekte ve kapanış notu ('kaynaklar doğrudan alındı; aksi belirtilmedikçe yetersiz bağlam') kendi içinde çelişkilidir; ayrıca tabloda düzensiz boşluk/biçim kaçakları ve gereksiz kalınlık kullanımı var.",
-      "ms": 15565
+      "usd": 0.00006267,
+      "ms": 2524
     }
   ],
   "totals": {
-    "passed": 18,
-    "total": 20,
-    "usd": 0.00351691,
-    "turns": 56
+    "passed": 7,
+    "total": 8,
+    "usd": 0.00084186,
+    "turns": 14
   }
 }

@@ -5,7 +5,7 @@
  * "eksik kapsam" olarak taşınır. Her uzmanın kendi zaman aşımı var.
  */
 import { runExpert } from './expert.ts';
-import type { Config } from '../../loopkit/src/types.ts';
+import type { Config } from '../../loopkit/src/env.ts';
 import type { Result } from './contract.ts';
 
 export type CrewSonucu = {

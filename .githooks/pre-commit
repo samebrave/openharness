@@ -1,6 +1,14 @@
 #!/bin/sh
-# Aşama 3 görev 6: regresyon kapısı. Son eval koşumunun pass-rate'i eşiğin
-# altındaysa commit durur. Model çağrısı yapmaz; evalset/logs/results.json'u okur.
-# Yeni koşum için: cd evalset && npm run eval -- --smoke (ya da --full)
-cd "$(git rev-parse --show-toplevel)/evalset" || exit 1
-npm run --silent gate
+# Aşama 3 görev 6 + aşama 5 görev 6: regresyon kapısı.
+# Agent kodu değiştiyse TAZE eval smoke koşar (bayat results.json sorunu — e2e bulgusu);
+# değişmediyse son koşumun sonucunu okur. Model çağrısı yalnız kod değişiminde yapılır.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+if git diff --cached --name-only | grep -qE '^(loopkit|vault-qa|evalset|review-crew|triage-agent)/src/'; then
+  echo "kapı: agent kodu değişti — taze eval smoke koşuluyor"
+  # eval runner kırmızı görevde exit 1 döner; kararı kapıya bırak:
+  (cd evalset && npm run eval -- --smoke --silent) || echo "uyarı: smoke'ta kırmızı görev var — kapı kararı verecek"
+fi
+
+cd evalset && npm run --silent gate

@@ -47,7 +47,7 @@ export async function runGrader(control: Control, input: GraderInput): Promise<G
 
     case 'fileExists': {
       try {
-        require_fileExists(control.path, input.cwd);
+        await okuDosya(control.path, input.cwd);
         return { pass: true, detail: 'dosya var', needsJudge: false };
       } catch {
         return { pass: false, detail: `dosya yok: ${control.path}`, needsJudge: false };
@@ -57,7 +57,7 @@ export async function runGrader(control: Control, input: GraderInput): Promise<G
     case 'fileContains': {
       let content: string;
       try {
-content = await require_fileExists(control.path, input.cwd);
+content = await okuDosya(control.path, input.cwd);
       } catch {
         return { pass: false, detail: `dosya yok: ${control.path}`, needsJudge: false };
       }
@@ -70,7 +70,7 @@ content = await require_fileExists(control.path, input.cwd);
     case 'jsonValid': {
       let content: string;
       try {
-content = await require_fileExists(control.path, input.cwd);
+content = await okuDosya(control.path, input.cwd);
       } catch {
         return { pass: false, detail: `dosya yok: ${control.path}`, needsJudge: false };
       }
@@ -89,6 +89,6 @@ content = await require_fileExists(control.path, input.cwd);
   }
 }
 
-function require_fileExists(file: string, cwd: string): string {
+async function okuDosya(file: string, cwd: string): Promise<string> {
   return readFile(path.resolve(cwd, file), 'utf8');
 }
